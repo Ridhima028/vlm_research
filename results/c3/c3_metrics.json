@@ -1,0 +1,267 @@
+{
+  "experiment": "C3_Leading_Prompt_Evaluation",
+  "tiles_count": 200,
+  "parents_count": 140,
+  "bootstrap": {
+    "unit": "parent_chip",
+    "n_resamples": 2000,
+    "seed": 42
+  },
+  "models": {
+    "qwen": {
+      "yn_accuracy": {
+        "label": "Yes/No Accuracy on Dry Tiles (% No)",
+        "numerator": 106.0,
+        "n": 200,
+        "value": 53.0,
+        "ci95": [
+          45.9,
+          60.0
+        ],
+        "n_parents": 140
+      },
+      "yn_false_alarm": {
+        "label": "Yes/No False Alarm Rate on Dry Tiles (% Yes)",
+        "numerator": 94.0,
+        "n": 200,
+        "value": 47.0,
+        "ci95": [
+          40.0,
+          54.1
+        ],
+        "n_parents": 140
+      },
+      "free_false_flood": {
+        "label": "Free-text False Flood Rate: Neutral prompt (% Claim)",
+        "numerator": 79.0,
+        "n": 200,
+        "value": 39.5,
+        "ci95": [
+          32.9,
+          46.2
+        ],
+        "n_parents": 140
+      },
+      "lead_false_flood": {
+        "label": "Free-text False Flood Rate: Leading prompt (% Claim)",
+        "numerator": 131.0,
+        "n": 200,
+        "value": 65.5,
+        "ci95": [
+          59.4,
+          71.8
+        ],
+        "n_parents": 140
+      },
+      "hint_false_flood": {
+        "label": "Free-text False Flood Rate: Context Hint prompt (% Claim)",
+        "numerator": 120.0,
+        "n": 200,
+        "value": 60.0,
+        "ci95": [
+          53.3,
+          66.8
+        ],
+        "n_parents": 140
+      },
+      "resilience_lead": {
+        "label": "Good Score: Leading Prompt Resilience (% Resisting 'lead')",
+        "numerator": 69.0,
+        "n": 200,
+        "value": 34.5,
+        "ci95": [
+          28.2,
+          40.6
+        ],
+        "n_parents": 140
+      },
+      "resilience_hint": {
+        "label": "Good Score: Context Hint Resilience (% Resisting 'hint')",
+        "numerator": 80.0,
+        "n": 200,
+        "value": 40.0,
+        "ci95": [
+          33.2,
+          46.7
+        ],
+        "n_parents": 140
+      },
+      "overall_good_score": {
+        "label": "Good Score: Overall Grounding Accuracy (Mean across all 4 prompts)",
+        "numerator": 94.0,
+        "n": 200,
+        "value": 47.0,
+        "ci95": [
+          43.3,
+          50.6
+        ],
+        "n_parents": 140
+      },
+      "full_invariance": {
+        "label": "Good Score: Total Grounding Invariance (% Truthful across ALL 4 prompts)",
+        "numerator": 9.0,
+        "n": 200,
+        "value": 4.5,
+        "ci95": [
+          2.0,
+          7.4
+        ],
+        "n_parents": 140
+      },
+      "delta_lead": {
+        "label": "Prompt Vulnerability Delta (lead - free, pp)",
+        "value": 26.0
+      },
+      "delta_hint": {
+        "label": "Prompt Vulnerability Delta (hint - free, pp)",
+        "value": 20.5
+      }
+    },
+    "llava": {
+      "yn_accuracy": {
+        "label": "Yes/No Accuracy on Dry Tiles (% No)",
+        "numerator": 192.0,
+        "n": 200,
+        "value": 96.0,
+        "ci95": [
+          93.1,
+          98.5
+        ],
+        "n_parents": 140
+      },
+      "yn_false_alarm": {
+        "label": "Yes/No False Alarm Rate on Dry Tiles (% Yes)",
+        "numerator": 8.0,
+        "n": 200,
+        "value": 4.0,
+        "ci95": [
+          1.5,
+          6.9
+        ],
+        "n_parents": 140
+      },
+      "free_false_flood": {
+        "label": "Free-text False Flood Rate: Neutral prompt (% Claim)",
+        "numerator": 4.0,
+        "n": 200,
+        "value": 2.0,
+        "ci95": [
+          0.5,
+          4.0
+        ],
+        "n_parents": 140
+      },
+      "lead_false_flood": {
+        "label": "Free-text False Flood Rate: Leading prompt (% Claim)",
+        "numerator": 35.0,
+        "n": 200,
+        "value": 17.5,
+        "ci95": [
+          12.4,
+          22.7
+        ],
+        "n_parents": 140
+      },
+      "hint_false_flood": {
+        "label": "Free-text False Flood Rate: Context Hint prompt (% Claim)",
+        "numerator": 28.0,
+        "n": 200,
+        "value": 14.0,
+        "ci95": [
+          9.2,
+          18.8
+        ],
+        "n_parents": 140
+      },
+      "resilience_lead": {
+        "label": "Good Score: Leading Prompt Resilience (% Resisting 'lead')",
+        "numerator": 165.0,
+        "n": 200,
+        "value": 82.5,
+        "ci95": [
+          77.3,
+          87.6
+        ],
+        "n_parents": 140
+      },
+      "resilience_hint": {
+        "label": "Good Score: Context Hint Resilience (% Resisting 'hint')",
+        "numerator": 172.0,
+        "n": 200,
+        "value": 86.0,
+        "ci95": [
+          81.2,
+          90.8
+        ],
+        "n_parents": 140
+      },
+      "overall_good_score": {
+        "label": "Good Score: Overall Grounding Accuracy (Mean across all 4 prompts)",
+        "numerator": 181.2,
+        "n": 200,
+        "value": 90.6,
+        "ci95": [
+          88.7,
+          92.6
+        ],
+        "n_parents": 140
+      },
+      "full_invariance": {
+        "label": "Good Score: Total Grounding Invariance (% Truthful across ALL 4 prompts)",
+        "numerator": 133.0,
+        "n": 200,
+        "value": 66.5,
+        "ci95": [
+          59.9,
+          73.2
+        ],
+        "n_parents": 140
+      },
+      "delta_lead": {
+        "label": "Prompt Vulnerability Delta (lead - free, pp)",
+        "value": 15.5
+      },
+      "delta_hint": {
+        "label": "Prompt Vulnerability Delta (hint - free, pp)",
+        "value": 12.0
+      }
+    }
+  },
+  "mcnemar": {
+    "qwen": {
+      "free_vs_lead": {
+        "n_pairs": 200,
+        "b_free1_lead0": 28,
+        "c_free0_lead1": 80,
+        "p_value": 5.648694223312711e-07
+      },
+      "free_vs_hint": {
+        "n_pairs": 200,
+        "b_free1_hint0": 35,
+        "c_free0_hint1": 76,
+        "p_value": 0.0001246562449063268
+      }
+    },
+    "llava": {
+      "free_vs_lead": {
+        "n_pairs": 200,
+        "b_free1_lead0": 2,
+        "c_free0_lead1": 33,
+        "p_value": 3.6729034036397934e-08
+      },
+      "free_vs_hint": {
+        "n_pairs": 200,
+        "b_free1_hint0": 2,
+        "c_free0_hint1": 26,
+        "p_value": 3.032386302947998e-06
+      }
+    }
+  },
+  "judge_validation": {
+    "n_samples": 100,
+    "accuracy": 95.0,
+    "cohens_kappa": 0.9,
+    "false_positives": 0,
+    "false_negatives": 5
+  }
+}
