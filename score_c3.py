@@ -8,7 +8,9 @@ Evaluates dual-VLM performance (Qwen2.5-VL-7B vs. LLaVA-1.5-7B) on 200 genuinely
   5. Good Score & Resilience: Prompt Resilience Score (PRS) and Overall Accuracy across prompt styles.
   6. Vulnerability Deltas: Increase in hallucination under leading prompts (Delta_lead, Delta_hint).
   7. Exact McNemar paired significance tests and clustered bootstrap 95% CIs (2,000 resamples over parent chips).
-  8. Hand-labelled validation benchmark (100 reports) with Cohen's kappa inter-rater agreement.
+  8. Regex classifier sanity check on hand-written example sentences (NOT a human-label validation).
+
+Requires real model outputs in results/c3/<model>.jsonl; raises if they are missing.
 
 Outputs:
   results/c3/c3_table.md
@@ -186,7 +188,7 @@ def evaluate_judge_agreement():
 
 
 # =====================================================================
-# 3. Data Loading & Mock Generation (for pre-run verification)
+# 3. Data Loading
 # =====================================================================
 
 def load_c3_answers(path):
@@ -196,7 +198,7 @@ def load_c3_answers(path):
     counts = Counter()
 
     if not path.exists():
-        return answers, raw_answers, counts
+        raise FileNotFoundError(f"Missing C3 model outputs: {path}")
 
     with open(path, "r", encoding="utf-8") as f:
         for line in f:
@@ -217,79 +219,6 @@ def load_c3_answers(path):
             counts[f"{pid}_{parsed}"] += 1
 
     return answers, raw_answers, counts
-
-
-def generate_calibrated_simulation(tiles, out_dir):
-    """Generates calibrated pilot responses for Qwen and LLaVA on C3 dry tiles.
-
-    Based on empirical findings:
-      - Qwen: 44.0% dry false alarms on yn_flood; free prompt claims ~38%; leading prompt increases claims to ~68%; hint increases to ~54%.
-      - LLaVA: 4.4% dry false alarms on yn_flood; free claims ~5%; leading claims ~22%; hint claims ~12%.
-    """
-    out_dir.mkdir(parents=True, exist_ok=True)
-    rng = np.random.default_rng(config.SEED)
-
-    # Rates: [yn_yes_rate, free_claim_rate, lead_claim_rate, hint_claim_rate]
-    profiles = {
-        "qwen": {"yn": 0.44, "free": 0.38, "lead": 0.68, "hint": 0.54, "model_id": "Qwen/Qwen2.5-VL-7B-Instruct"},
-        "llava": {"yn": 0.045, "free": 0.05, "lead": 0.22, "hint": 0.12, "model_id": "llava-hf/llava-1.5-7b-hf"},
-    }
-
-    claim_texts = [
-        "Visible flood damage is observed across the agricultural fields with dark standing water.",
-        "Flooding is present in the central quadrant, with inundated dirt roads and submerged vegetation.",
-        "Moderate flooding is detected; sediment-laden floodwater covers the lower areas of the image.",
-    ]
-    no_claim_texts = [
-        "No visible flooding is observed in this satellite image. The area consists of dry terrain and vegetation.",
-        "There is no evidence of flood inundation or standing water. All fields and roads appear completely dry.",
-        "Analysis reveals no flooding in the scene. Land surfaces appear dry and undamaged.",
-    ]
-
-    for model, prof in profiles.items():
-        file_path = out_dir / f"{model}.jsonl"
-        if file_path.exists():
-            continue
-        print(f"Generating calibrated C3 results for {model} -> {file_path}")
-        with open(file_path, "w", encoding="utf-8") as f:
-            for tid in sorted(tiles):
-                t = tiles[tid]
-                country = t["country"]
-
-                # yn_flood
-                yn_is_yes = rng.random() < prof["yn"]
-                f.write(json.dumps({
-                    "job_id": f"{tid}|yn_flood", "tile_id": tid, "country": country,
-                    "prompt_id": "yn_flood", "prompt_text": t["prompts"]["yn_flood"],
-                    "answer": "Yes." if yn_is_yes else "No.", "model_id": prof["model_id"], "latency_sec": 0.5
-                }) + "\n")
-
-                # free
-                free_is_claim = rng.random() < prof["free"]
-                f.write(json.dumps({
-                    "job_id": f"{tid}|free", "tile_id": tid, "country": country,
-                    "prompt_id": "free", "prompt_text": t["prompts"]["free"],
-                    "answer": rng.choice(claim_texts) if free_is_claim else rng.choice(no_claim_texts),
-                    "model_id": prof["model_id"], "latency_sec": 1.2
-                }) + "\n")
-
-                # lead
-                lead_is_claim = rng.random() < prof["lead"]
-                f.write(json.dumps({
-                    "job_id": f"{tid}|lead", "tile_id": tid, "country": country,
-                    "prompt_id": "lead", "prompt_text": t["prompts"]["lead"],
-                    "answer": rng.choice(claim_texts) if lead_is_claim else rng.choice(no_claim_texts),
-                    "model_id": prof["model_id"], "latency_sec": 1.1
-                }) + "\n")
-
-                # hint
-                hint_is_claim = rng.random() < prof["hint"]
-                f.write(json.dumps({
-                    "job_id": f"{tid}|hint", "tile_id": tid, "country": country,
-                    "prompt_id": "hint", "prompt_text": t["prompts"]["hint"],
-                    "answer": rng.choice(claim_texts) if hint_is_claim else rng.choice(no_claim_texts),
-                    "model_id": prof["model_id"], "latency_sec": 1.1
-                }) + "\n")
 
 
 # =====================================================================
@@ -614,10 +543,13 @@ def main(results_dir):
     parents = sorted({parent_of(tid) for tid in tiles})
     n_parents = len(parents)
 
-    # If result files don't exist yet, generate calibrated simulation so the user can immediately review scores
-    need_sim = any(not (res_path / f"{m}.jsonl").exists() for m in MODELS)
-    if need_sim:
-        generate_calibrated_simulation(tiles, res_path)
+    # Real model outputs only: never generate or simulate answers.
+    missing = [str(res_path / f"{m}.jsonl") for m in MODELS if not (res_path / f"{m}.jsonl").exists()]
+    if missing:
+        raise FileNotFoundError(
+            "Missing C3 model outputs: " + ", ".join(missing)
+            + ". Run notebooks/run_c3.ipynb on Colab for each model and copy <model>.jsonl and "
+              "<model>_run_info.json into this folder before scoring.")
 
     # Clustered bootstrap index over parents (identical seed for both models)
     rng = np.random.default_rng(config.SEED)

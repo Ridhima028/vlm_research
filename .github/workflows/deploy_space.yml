@@ -1,0 +1,53 @@
+name: Deploy demo to Hugging Face Space
+
+# Rebuilds demo/ from results/, runs the number tests and, only if both pass, uploads demo/
+# to the Space named in demo/config.py (HF_SPACE_ID). Needs the repository secret HF_TOKEN
+# (a Hugging Face token with write access to that Space).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "results/**"
+      - "demo/**"
+      - "scripts/**"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-space
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # build_demo.py compares commit times of results files
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scripts/requirements-build.txt
+
+      - name: Install
+        run: pip install -r scripts/requirements-build.txt
+
+      - name: Build demo (fails on missing files or stale metrics)
+        run: python scripts/build_demo.py
+
+      - name: Test displayed numbers against results/
+        run: python -m pytest tests/ -q
+
+      - name: Deploy to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::Repository secret HF_TOKEN is not set (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          python scripts/deploy_space.py

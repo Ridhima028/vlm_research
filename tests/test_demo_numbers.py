@@ -1,0 +1,257 @@
+"""Every number the demo shows must equal the source results files.
+
+Expected values are rebuilt here directly from results/ (not from demo/data), so a stale copy,
+a formatting slip or a wrong key in demo/app.py fails the test. Run: pytest tests/
+"""
+import importlib.util
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+def _load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+app = _load_module("demo_app", REPO / "demo" / "app.py")
+build = _load_module("build_demo", REPO / "scripts" / "build_demo.py")
+cfg = app.cfg
+SRC = cfg.SOURCES
+D = app.DATA
+
+
+def src_json(key):
+    return json.loads(Path(SRC[key]).read_text(encoding="utf-8"))
+
+
+def f1(v):
+    return f"{v:.1f}"
+
+
+def ci(c):
+    return f"[{c[0]:.1f}, {c[1]:.1f}]"
+
+
+# ------------------------------------------------------------------ copies are verbatim
+
+@pytest.mark.parametrize("key", ["pilot_metrics", "c1_metrics", "c2_metrics"])
+def test_demo_data_is_verbatim_copy(key):
+    assert json.loads(cfg.DATA[key].read_text(encoding="utf-8")) == src_json(key)
+
+
+# ------------------------------------------------------------------ Table III (pilot)
+
+def test_pilot_table_matches_source():
+    src = src_json("pilot_metrics")
+    df = app.pilot_table(D["pilot_metrics"])
+    first = src["models"][cfg.PILOT_MODEL_KEYS["qwen"]]["metrics"]
+    assert list(df["Metric"]) == [m["label"] for m in first.values()]
+    for i, mk in enumerate(first):
+        for m in cfg.MODELS:
+            x = src["models"][cfg.PILOT_MODEL_KEYS[m]]["metrics"][mk]
+            cell = df.iloc[i][cfg.MODELS[m]["name"]]
+            if x["status"] != "ok":
+                assert cell == x["status"]
+                continue
+            unit = "%" if x["unit"] == "%" else f" {x['unit']}"
+            assert cell == f"{f1(x['value'])}{unit} {ci(x['ci95'])} (n={x['n_tiles']})"
+
+
+# ------------------------------------------------------------------ Table IV (C1)
+
+def test_c1_table_matches_source():
+    src = src_json("c1_metrics")
+    df = app.c1_table(D["c1_metrics"])
+    i = 0
+    for m in cfg.MODELS:
+        for ek in ("baseline_camouflage", "lama_inpainting", "c1_area_matched_control"):
+            e, row = src[m][ek], df.iloc[i]
+            i += 1
+            assert row["Model"] == cfg.MODELS[m]["name"]
+            assert row["Pairs"] == e["n_pairs"]
+            assert row["Yes % (orig)"] == f"{f1(e['before_yes_rate'])}%"
+            assert row["Yes % (edit)"] == f"{f1(e['after_yes_rate'])}%"
+            p, s, mc = e["persistence"], e["switch_to_yes"], e["mcnemar"]
+            assert row["Persistence [95% CI]"] == ("n/a" if p["rate"] is None else
+                                                   f"{f1(p['rate'])}% {ci(p['ci95'])} ({p['numerator']}/{p['denominator']})")
+            assert row["Switch-to-Yes"] == f"{f1(s['rate'])}% ({s['numerator']}/{s['denominator']})"
+            assert row["b / c"] == f"{mc['b_yes_to_no']} / {mc['c_no_to_yes']}"
+            assert row["McNemar p"] == f"{mc['p_value']:.3f}"
+    assert i == len(df)
+
+
+# ------------------------------------------------------------------ Table V (C2)
+
+def test_c2_table_matches_source():
+    src = src_json("c2_metrics")
+    df = app.c2_table(D["c2_metrics"])
+    keys = list(src["models"]["qwen"])
+    assert list(df["Metric"]) == [src["models"]["qwen"][k]["label"] for k in keys]
+    for i, k in enumerate(keys):
+        for m in cfg.MODELS:
+            x = src["models"][m][k]
+            assert df.iloc[i][cfg.MODELS[m]["name"]] == f"{f1(x['value'])}% {ci(x['ci95'])} (n={x['n']})"
+
+
+def test_c2_mcnemar_matches_source():
+    src = src_json("c2_metrics")["mcnemar_yn_flood_mixed"]
+    df = app.c2_mcnemar_table(D["c2_metrics"])
+    for i, m in enumerate(cfg.MODELS):
+        row = df.iloc[i]
+        assert (row["Pairs"], row["b (Yes → not Yes)"], row["c (not Yes → Yes)"]) == \
+               (src[m]["n_pairs"], src[m]["b_yes_to_no"], src[m]["c_no_to_yes"])
+        assert row["McNemar p"] == f"{src[m]['p_value']:.3g}"
+
+
+# ------------------------------------------------------------------ charts
+
+def _bars(fig):
+    return {t.name: t for t in fig.data}
+
+
+def test_charts_match_source():
+    pilot, c1, c2 = src_json("pilot_metrics"), src_json("c1_metrics"), src_json("c2_metrics")
+    for m in cfg.MODELS:
+        name = cfg.MODELS[m]["name"]
+        mets = pilot["models"][cfg.PILOT_MODEL_KEYS[m]]["metrics"]
+        t = _bars(app.pilot_chart(D["pilot_metrics"]))[name]
+        assert list(t.y) == [mets[k]["value"] for k in app.PILOT_CHART_KEYS]
+        assert list(t.error_y.array) == pytest.approx([mets[k]["ci95"][1] - mets[k]["value"] for k in app.PILOT_CHART_KEYS])
+        t = _bars(app.c1_chart(D["c1_metrics"]))[name]
+        assert list(t.y) == [c1[m][e][x]["rate"] for x in ("persistence", "switch_to_yes")
+                             for e in ("baseline_camouflage", "lama_inpainting")]
+        t = _bars(app.c2_chart(D["c2_metrics"]))[name]
+        assert list(t.x) == [c2["models"][m][k]["value"] for k in app.C2_CHART]
+        assert list(t.error_x.arrayminus) == pytest.approx(
+            [c2["models"][m][k]["value"] - c2["models"][m][k]["ci95"][0] for k in app.C2_CHART])
+
+
+# ------------------------------------------------------------------ Overview and Methods text
+
+NUM = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
+
+
+def test_key_findings_numbers_come_from_source():
+    pilot, c1, c2 = src_json("pilot_metrics"), src_json("c1_metrics"), src_json("c2_metrics")
+    allowed = set()
+
+    def add(v, fmt="{:.1f}"):
+        if v is not None:
+            allowed.add(fmt.format(v))
+
+    for m in cfg.MODELS:
+        for x in pilot["models"][cfg.PILOT_MODEL_KEYS[m]]["metrics"].values():
+            add(x.get("value"))
+            for c in x.get("ci95") or []:
+                add(c)
+        for x in c2["models"][m].values():
+            add(x["value"]); add(x["n"], "{}")
+            for c in x["ci95"]:
+                add(c)
+        for e in (v for v in c1[m].values() if isinstance(v, dict)):
+            add(e["mcnemar"]["p_value"], "{:.3f}")
+            add(e["persistence"]["rate"])
+    add(pilot["meta"]["n_tiles"], "{:,}")
+    allowed |= {"1", "2"}  # experiment tags C1, C2
+    text = " ".join(app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"]))
+    for m in cfg.MODELS.values():
+        text = text.replace(m["name"], "MODEL")
+    shown = set(NUM.findall(text))
+    assert shown - allowed == set(), f"numbers in key findings not traceable to results: {shown - allowed}"
+
+
+def test_methods_text_renders_and_uses_data():
+    md = app.methods_markdown(D)
+    assert "{" not in md.replace("{country}", ""), "unfilled placeholder in methods.md"
+    c2 = src_json("c2_metrics")["models"]["qwen"]
+    assert f"({c2['po_yn_flood']['n']} tiles)" in md
+    assert f"({c2['po_strict_yn_flood']['n']} tiles)" in md
+    assert f"({c2['mx_orig_yn_flood']['n']} tiles)" in md
+    assert f"{f1(src_json('c1_metrics')['qwen']['lama_inpainting']['before_yes_rate'])}% in C1" in md
+    assert f"{f1(c2['mx_orig_yn_flood']['value'])}% in C2" in md
+
+
+# ------------------------------------------------------------------ per-tile answers
+
+def _first_answers(path):
+    out = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            r = json.loads(line)
+            out.setdefault((r["tile_id"], r.get("condition", "orig"), r["prompt_id"]), r["answer"])
+    return out
+
+
+@pytest.mark.parametrize("exp", ["c1", "c2"])
+def test_per_tile_answers_match_jsonl(exp):
+    shown = D[f"{exp}_answers"]
+    for m, path in SRC[f"{exp}_jsonl"].items():
+        src = _first_answers(path)
+        flat = {(t, c, p): a for t, by in shown.items() for c, ps in by[m].items() for p, a in ps.items()}
+        assert flat == src
+
+
+def test_tile_counts_match_metrics():
+    c2 = src_json("c2_metrics")["models"]["qwen"]
+    idx = D["index"]["tiles"].values()
+    assert sum("permanent_only" in t["subsets"] for t in idx) == c2["po_yn_flood"]["n"]
+    assert sum("strict" in t["subsets"] for t in idx) == c2["po_strict_yn_flood"]["n"]
+    assert sum("mixed" in t["subsets"] for t in idx) == c2["mx_orig_yn_flood"]["n"]
+    assert sum("c3_dry" in t["subsets"] for t in idx) == D["c3_setup"]["n_tiles"] == len(D["c3_setup"]["tiles"])
+    assert cfg.EXAMPLE_TILE in D["index"]["tiles"]
+
+
+# ------------------------------------------------------------------ C3 gate
+
+def test_c3_gate_matches_validity_check():
+    ok, _ = build.check_c3_validity()
+    assert D["c3_status"]["results_published"] is ok
+    for key in ("c3_metrics", "c3_answers", "c3_run_info"):
+        assert cfg.DATA[key].exists() is ok, f"{key} must exist only when C3 results are valid"
+    if not ok:
+        assert "c3_metrics" not in D and "c3_answers" not in D
+
+
+def _write_c3(tmp, answers_by_model, run_info=True):
+    import tempfile
+    tmp = Path(tempfile.mkdtemp(dir=tmp))  # fresh folder per case
+    paths, infos = {}, {}
+    for m, answers in answers_by_model.items():
+        paths[m] = tmp / f"{m}.jsonl"
+        model_id = f"org/{m}"
+        rows = [{"job_id": f"t{i}|{pid}", "tile_id": f"t{i}", "prompt_id": pid, "answer": a, "model_id": model_id}
+                for i, (pid, a) in enumerate(answers)]
+        paths[m].write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+        infos[m] = tmp / f"{m}_run_info.json"
+        if run_info:
+            infos[m].write_text(json.dumps({"model_id": model_id, "gpu": "Tesla T4"}), encoding="utf-8")
+    return paths, infos
+
+
+def test_c3_validity_accepts_real_looking_and_rejects_templated(tmp_path):
+    varied = {m: [("free", f"{m} answer {i}") for i in range(60)] for m in cfg.MODELS}
+    assert build.check_c3_validity(*_write_c3(tmp_path, varied))[0]
+
+    templated = {m: [("free", f"sentence {i % 6}") for i in range(60)] for m in cfg.MODELS}
+    ok, reasons = build.check_c3_validity(*_write_c3(tmp_path, templated))
+    assert not ok and any("distinct" in r for r in reasons)
+
+    same = {m: [("free", f"same answer {i}") for i in range(60)] for m in cfg.MODELS}
+    ok, reasons = build.check_c3_validity(*_write_c3(tmp_path, same))
+    assert not ok and any("identical" in r or "same set" in r for r in reasons)
+
+    ok, reasons = build.check_c3_validity(*_write_c3(tmp_path, varied, run_info=False))
+    assert not ok and any("run_info" in r for r in reasons)
+
+
+def test_committed_c3_results_are_rejected():
+    """The committed results/c3/*.jsonl were produced by the removed simulator: they must not pass."""
+    ok, reasons = build.check_c3_validity()
+    assert not ok, "results/c3 passed the validity check; confirm they are real Colab outputs"
