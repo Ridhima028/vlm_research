@@ -164,7 +164,7 @@ def test_key_findings_numbers_come_from_source():
             add(e["persistence"]["rate"])
     add(pilot["meta"]["n_tiles"], "{:,}")
     allowed |= {"1", "2"}  # experiment tags C1, C2
-    text = " ".join(app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"]))
+    text = " ".join(app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"]))  # prompt has no numbers
     for m in cfg.MODELS.values():
         text = text.replace(m["name"], "MODEL")
     shown = set(NUM.findall(text))
@@ -275,8 +275,36 @@ def test_static_site_tables_are_the_tested_tables(built_site):
     for table in (app.pilot_table(D["pilot_metrics"]), app.c1_table(D["c1_metrics"]),
                   app.c2_table(D["c2_metrics"]), app.c2_mcnemar_table(D["c2_metrics"])):
         assert app.html_table(table) in page
-    for b in app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"]):
+    for b in app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"], D["index"]["meta"]["prompts"]["pope"]):
         assert site.md_inline(b) in page
+
+
+def test_pilot_finding_names_the_flood_question():
+    """The pilot dry-tile false-alarm rate is for the Yes/No flood question, not a generic water question."""
+    first = app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"], D["index"]["meta"]["prompts"]["pope"])[0]
+    fa = D["pilot_metrics"]["models"][cfg.PILOT_MODEL_KEYS["qwen"]]["metrics"]["pope_dry_false_alarm_rate"]["value"]
+    assert "false-alarm rate for the Yes/No flood question" in first
+    assert "water question" not in first
+    assert D["index"]["meta"]["prompts"]["pope"].split("?")[0] + "?" in first
+    assert f"{fa:.1f}%" in first
+
+
+def test_every_tab_has_content_without_javascript(built_site):
+    """Tabs must not depend on JavaScript or on data/site.json to show their content: each panel, including the
+    first tile of every browser with both models' recorded answers, is in index.html itself."""
+    _, page, data = built_site
+    panels = dict(re.findall(r'<section role="tabpanel" id="(\w+)"[^>]*>(.*?)</section>', page, re.S))
+    assert set(panels) == {"overview", "pilot", "c1", "c2", "c3", "methods"}
+    for pid, html_ in panels.items():
+        assert len(re.sub(r"<[^>]+>", "", html_).strip()) > 500, f"tab {pid} is (nearly) empty in the HTML"
+    first_c1, first_c2 = data["subsets"]["mixed"][0], data["subsets"]["permanent_only"][0]
+    assert data["c1_answers_html"][first_c1] in panels["c1"] and f"assets/{first_c1}_lama.png" in panels["c1"]
+    assert data["c2_answers_html"][first_c2] in panels["c2"] and f"assets/{first_c2}_orig.png" in panels["c2"]
+    assert panels["c1"].count("<option") == len(data["subsets"]["mixed"])
+    assert panels["c3"].count('class="gallery"') == 1 and panels["c3"].count("<img") == len(D["c3_setup"]["tiles"])
+    assert "<noscript>" in page  # all panels visible when JavaScript is off
+    # site.js binds tabs before any network request; Plotly is deferred so it cannot block tab switching
+    assert re.search(r'<script src="site\.js\?v=\w+"></script>\s*<script defer src="vendor/plotly\.min\.js', page)
 
 
 def test_static_site_charts_match_source(built_site):

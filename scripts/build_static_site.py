@@ -8,6 +8,7 @@ text is identical. Run scripts/build_demo.py first (it fills demo/data). Output 
   README.md (Space front matter: sdk static)
 """
 import argparse
+import hashlib
 import html
 import importlib.util
 import json
@@ -70,11 +71,24 @@ def build_site_data(d):
     return data
 
 
-def tile_picker(prefix, label):
-    return (f'<div class="controls"><label>{label}<select id="{prefix}-tile"></select></label>'
+TILE_KINDS = {"c1": ["orig", "camo", "lama", "ctrl", "mask", "jrc"], "c2": ["orig", "mask", "jrc", "camo"], "c3": ["orig"]}
+
+
+def tile_picker(prefix, label, sd, ids, answers):
+    """Tile browser with the first tile already rendered into the HTML, so the tab has content even before (or
+    without) JavaScript; site.js only swaps tiles. Must render exactly what renderTile() in site.js renders."""
+    first = ids[0]
+    t = sd["tiles"][first]
+    opts = "".join(f'<option value="{i}"{" selected" if i == first else ""}>{esc(sd["tiles"][i]["choice"])}</option>'
+                   for i in ids)
+    imgs = "".join(f'<figure><img src="assets/{first}_{k}.png" alt="{esc(sd["image_captions"][k])}" loading="lazy">'
+                   f'<figcaption>{esc(sd["image_captions"][k])}</figcaption></figure>'
+                   for k in TILE_KINDS[prefix] if k in t["images"])
+    return (f'<div class="controls"><label>{label}<select id="{prefix}-tile">{opts}</select></label>'
             f'<button type="button" id="{prefix}-rand">Random example</button></div>'
-            f'<div class="stats" id="{prefix}-stats"></div><div class="imgs" id="{prefix}-imgs"></div>'
-            f'<p><b>Model answers.</b> <span class="note">{esc(cfg.ANSWER_LABEL)}.</span></p><div id="{prefix}-ans"></div>')
+            f'<div class="stats" id="{prefix}-stats">{t["stats_html"]}</div><div class="imgs" id="{prefix}-imgs">{imgs}</div>'
+            f'<p><b>Model answers.</b> <span class="note">{esc(cfg.ANSWER_LABEL)}.</span></p>'
+            f'<div id="{prefix}-ans">{answers[first]}</div>')
 
 
 def figure_details(name, summary):
@@ -82,7 +96,7 @@ def figure_details(name, summary):
             f"</details>")
 
 
-def build_html(d):
+def build_html(d, sd, version="dev"):
     idx = d["index"]["tiles"]
     ds = d["index"]["meta"]["dataset"]
     pm = d["pilot_metrics"]["meta"]
@@ -92,7 +106,8 @@ def build_html(d):
     ex = cfg.EXAMPLE_TILE
     strip = "".join(f'<figure><img src="assets/{ex}_{k}.png" alt="{esc(c)}"><figcaption>{esc(c)}</figcaption></figure>'
                     for k, c in IMAGE_CAPTIONS.items() if k in idx[ex]["images"])
-    findings = "".join(f"<li>{md_inline(b)}</li>" for b in v.key_findings(d["pilot_metrics"], d["c1_metrics"], d["c2_metrics"]))
+    findings = "".join(f"<li>{md_inline(b)}</li>" for b in v.key_findings(d["pilot_metrics"], d["c1_metrics"], d["c2_metrics"],
+                                                                    d["index"]["meta"]["prompts"]["pope"]))
     Q, L = v.MODEL_NAMES["qwen"], v.MODEL_NAMES["llava"]
     label_lc = cfg.ANSWER_LABEL[0].lower() + cfg.ANSWER_LABEL[1:]
 
@@ -133,7 +148,7 @@ fraction &gt; {pm['wet_threshold_water_fraction'] * 100:g}%; trace tiles are exc
 <p>On mixed tiles (permanent + flood water), only the flood pixels are removed, either by <b>camouflage</b> (randomly
 sampled dry pixels) or by <b>LaMa inpainting</b>; permanent water stays. A grounded model should answer the flood
 question differently afterwards.</p>
-{tile_picker('c1', 'Mixed tile')}
+{tile_picker('c1', 'Mixed tile', sd, sd['subsets']['mixed'], sd['c1_answers_html'])}
 <h3>Table IV: flood-only removal on mixed tiles (yn_flood)</h3>
 <div class="chart" id="chart-c1" data-chart="c1" role="img" aria-label="Persistence and switch-to-Yes with 95% confidence intervals"></div>
 {v.html_table(v.c1_table(d['c1_metrics']))}
@@ -151,7 +166,7 @@ are optimistic.</p>
 <p>The JRC layer splits hand-labelled water into <em>permanent</em> (rivers, lakes) and <em>flood-only</em>. Both models
 get a water question (<code>yn_water</code>) and a flood question (<code>yn_flood</code>).</p>
 <div class="controls"><fieldset class="radios"><legend>Subset</legend>{radios}</fieldset></div>
-{tile_picker('c2', 'Tile')}
+{tile_picker('c2', 'Tile', sd, sd['subsets']['permanent_only'], sd['c2_answers_html'])}
 <h3>Table V: river vs. flood, % answering Yes [95% CI] (n tiles)</h3>
 <div class="chart" id="chart-c2" data-chart="c2" role="img" aria-label="Percent answering Yes with 95% confidence intervals"></div>
 {v.html_table(v.c2_table(d['c2_metrics']))}
@@ -170,7 +185,7 @@ McNemar treats tiles as independent, so p-values are optimistic.</p>
 {v.html_table(v.c3_table(c3m))}
 <h3>Table VII: exact McNemar tests, neutral vs. biased prompt</h3>
 {v.html_table(v.c3_mcnemar_table(c3m))}
-{tile_picker('c3', 'Dry tile')}
+{tile_picker('c3', 'Dry tile', sd, sorted(sd['c3_answers_html']), sd['c3_answers_html'])}
 <p class="note">Tag: the repo's classifier in score_c3.py (regex, not validated against human labels).</p>"""
     gallery = "".join(f'<figure><img src="assets/{t["tile_id"]}_orig.png" alt="{esc(t["tile_id"])}" loading="lazy">'
                       f'<figcaption title="{esc(t["tile_id"])}">{esc(t["country"])} · {esc(t["tile_id"])}</figcaption></figure>'
@@ -204,7 +219,9 @@ claim on these tiles is a false alarm.</p>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VLM flood hallucination: Qwen vs. LLaVA on Sen1Floods11</title>
 <meta name="description" content="Interactive results: hallucination of Qwen2.5-VL-7B and LLaVA-1.5-7B on Sen1Floods11 flood tiles.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={version}">
+<noscript><style>section[role="tabpanel"][hidden]{{display:block}} nav.tabs, .controls{{display:none}}</style></noscript>
+<script>window.SITE_VERSION = "{version}";</script>
 </head>
 <body>
 <div class="wrap">
@@ -214,8 +231,8 @@ claim on these tiles is a false alarm.</p>
 <footer class="note">{esc(cfg.ANSWER_LABEL)}. Built from the results files in
 <a href="{cfg.GITHUB_URL}">{esc(cfg.GITHUB_URL.split('github.com/')[1])}</a>.</footer>
 </div>
-<script src="vendor/plotly.min.js"></script>
-<script src="site.js"></script>
+<script src="site.js?v={version}"></script>
+<script defer src="vendor/plotly.min.js?v={version}"></script>
 </body>
 </html>
 """
@@ -253,9 +270,13 @@ def build(out):
         shutil.rmtree(out)
     (out / "data").mkdir(parents=True)
     (out / "vendor").mkdir()
-    (out / "index.html").write_text(build_html(d), encoding="utf-8", newline="\n")
-    (out / "data" / "site.json").write_text(json.dumps(build_site_data(d), ensure_ascii=False, separators=(",", ":")),
-                                            encoding="utf-8")
+    sd = build_site_data(d)
+    sd_json = json.dumps(sd, ensure_ascii=False, separators=(",", ":"))
+    js = (cfg.DEMO_DIR / "static" / "site.js").read_text(encoding="utf-8")
+    css = (cfg.DEMO_DIR / "static" / "style.css").read_text(encoding="utf-8")
+    version = hashlib.sha256((sd_json + js + css).encode("utf-8")).hexdigest()[:10]  # cache-busting query string
+    (out / "index.html").write_text(build_html(d, sd, version), encoding="utf-8", newline="\n")
+    (out / "data" / "site.json").write_text(sd_json, encoding="utf-8")
     for f in ("style.css", "site.js"):
         shutil.copyfile(cfg.DEMO_DIR / "static" / f, out / f)
     shutil.copyfile(Path(plotly.__file__).parent / "package_data" / "plotly.min.js", out / "vendor" / "plotly.min.js")

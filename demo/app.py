@@ -70,7 +70,7 @@ def build_ui(d):
                     f"{ds['tile_size']}×{ds['tile_size']} Sentinel-2 RGB tiles from Sen1Floods11, using the expert "
                     "hand-labelled water masks and the JRC permanent-water layer as ground truth.")
                 gr.Markdown("## Key findings")
-                gr.Markdown("\n".join(f"- {b}" for b in key_findings(d["pilot_metrics"], d["c1_metrics"], d["c2_metrics"])),
+                gr.Markdown("\n".join(f"- {b}" for b in key_findings(d["pilot_metrics"], d["c1_metrics"], d["c2_metrics"], d["index"]["meta"]["prompts"]["pope"])),
                             elem_classes="findings")
                 gr.Markdown("## Pipeline")
                 gr.HTML(

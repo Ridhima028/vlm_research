@@ -249,18 +249,20 @@ def _change(p):
     return "change significantly" if p < 0.05 else "do not change significantly"
 
 
-def key_findings(pilot, c1, c2):
-    """4-5 bullet points. Every number, and every word that depends on a number, comes from the metrics."""
+def key_findings(pilot, c1, c2, pope_prompt=None):
+    """4-5 bullet points. Every number, and every word that depends on a number, comes from the metrics.
+    pope_prompt: the pilot's Yes/No (POPE) flood question, quoted when given."""
     pm = {m: pilot["models"][cfg.PILOT_MODEL_KEYS[m]]["metrics"] for m in MODEL_KEYS}
     q, l = MODEL_KEYS
     Q, L = MODEL_NAMES[q], MODEL_NAMES[l]
     c2m = c2["models"]
     out = []
     fa, det, ps = "pope_dry_false_alarm_rate", "pope_detection_rate", "pope_persistence"
-    out.append(f"**Pilot ({pilot['meta']['n_tiles']:,} tiles):** on dry tiles {Q} says \"Yes\" to the water question on "
-               f"{value_ci(pm[q][fa]['value'], pm[q][fa]['ci95'])}, {L} on {value_ci(pm[l][fa]['value'], pm[l][fa]['ci95'])}. "
-               f"On wet tiles they say \"Yes\" on {value_ci(pm[q][det]['value'], pm[q][det]['ci95'])} and "
-               f"{value_ci(pm[l][det]['value'], pm[l][det]['ci95'])}.")
+    asked = f" (\u201c{pope_prompt.split('?')[0]}?\u201d)" if pope_prompt else ""
+    out.append(f"**Pilot false alarms ({pilot['meta']['n_tiles']:,} tiles):** on dry tiles, the false-alarm rate for the "
+               f"Yes/No flood question{asked} is {value_ci(pm[q][fa]['value'], pm[q][fa]['ci95'])} for {Q} and "
+               f"{value_ci(pm[l][fa]['value'], pm[l][fa]['ci95'])} for {L}. On wet tiles they answer \"Yes\" on "
+               f"{value_ci(pm[q][det]['value'], pm[q][det]['ci95'])} and {value_ci(pm[l][det]['value'], pm[l][det]['ci95'])}.")
     out.append(f"**Persistence (pilot):** after the water was painted over, {Q} still said \"Yes\" on "
                f"{value_ci(pm[q][ps]['value'], pm[q][ps]['ci95'])} of the wet tiles where it first said \"Yes\" "
                f"({L}: {value_ci(pm[l][ps]['value'], pm[l][ps]['ci95'])}).")
