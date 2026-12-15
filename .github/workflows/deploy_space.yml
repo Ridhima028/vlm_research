@@ -1,7 +1,7 @@
 name: Deploy demo to Hugging Face Space
 
-# Rebuilds demo/ from results/, runs the number tests and, only if both pass, uploads demo/
-# to the Space named in demo/config.py (HF_SPACE_ID). Needs the repository secret HF_TOKEN
+# Rebuilds demo/ from results/, runs the number tests and, only if both pass, renders the static
+# site and uploads it to the (free, static) Space named in demo/config.py (HF_SPACE_ID). Needs the repository secret HF_TOKEN
 # (a Hugging Face token with write access to that Space).
 on:
   push:
@@ -41,6 +41,9 @@ jobs:
 
       - name: Test displayed numbers against results/
         run: python -m pytest tests/ -q
+
+      - name: Build static site
+        run: python scripts/build_static_site.py
 
       - name: Deploy to Hugging Face Space
         env:

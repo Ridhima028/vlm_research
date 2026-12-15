@@ -1,9 +1,10 @@
-"""Upload demo/ to the Hugging Face Space (creates the Space on first use).
+"""Upload the static site (site/) to the Hugging Face Space (creates a free Static Space on first use).
 
+  python scripts/build_demo.py && python -m pytest tests/ && python scripts/build_static_site.py
   python scripts/deploy_space.py [--space owner/name]
 
 Token: the HF_TOKEN environment variable (CI), otherwise the token saved by `hf auth login`.
-The token is never printed. Run scripts/build_demo.py and the tests first; CI does this for you.
+The token is never printed. CI runs all of the steps above for you.
 """
 import argparse
 import importlib.util
@@ -30,16 +31,19 @@ def main():
         user = api.whoami()["name"]
     except Exception:
         sys.exit("Not logged in to Hugging Face: set HF_TOKEN or run `hf auth login`.")
-    print(f"Logged in as {user}; deploying demo/ to Space {args.space}")
+    site = REPO / "site"
+    for f in ("index.html", "README.md", "data/site.json"):
+        if not (site / f).exists():
+            sys.exit(f"Missing {site / f}: run scripts/build_static_site.py first.")
+    print(f"Logged in as {user}; deploying site/ to Space {args.space}")
 
-    api.create_repo(args.space, repo_type="space", space_sdk="gradio", exist_ok=True)
+    api.create_repo(args.space, repo_type="space", space_sdk="static", exist_ok=True)
     commit = api.upload_folder(
-        folder_path=str(cfg.DEMO_DIR),
+        folder_path=str(site),
         repo_id=args.space,
         repo_type="space",
-        ignore_patterns=["__pycache__/*", "**/__pycache__/*", "*.pyc", ".gradio/*"],
-        # Mirror these folders: files no longer produced by build_demo.py are removed from the Space.
-        delete_patterns=["assets/*", "data/*", "figures/*", "content/*"],
+        # Mirror the site: files no longer produced by build_static_site.py are removed from the Space.
+        delete_patterns=["assets/*", "data/*", "figures/*", "vendor/*", "*.html", "*.js", "*.css"],
         commit_message=f"Deploy demo from {os.environ.get('GITHUB_SHA', 'local build')[:12]}",
     )
     print(f"Uploaded: {commit.commit_url}")

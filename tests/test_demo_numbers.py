@@ -20,11 +20,15 @@ def _load_module(name, path):
     return mod
 
 
-app = _load_module("demo_app", REPO / "demo" / "app.py")
+import sys  # noqa: E402
+
+app = _load_module("demo_views", REPO / "demo" / "views.py")  # tables, charts, texts used by both front ends
+sys.modules["demo_views"] = app
 build = _load_module("build_demo", REPO / "scripts" / "build_demo.py")
+site = _load_module("build_static_site", REPO / "scripts" / "build_static_site.py")
 cfg = app.cfg
 SRC = cfg.SOURCES
-D = app.DATA
+D = app.load_all()
 
 
 def src_json(key):
@@ -255,3 +259,54 @@ def test_committed_c3_results_are_rejected():
     """The committed results/c3/*.jsonl were produced by the removed simulator: they must not pass."""
     ok, reasons = build.check_c3_validity()
     assert not ok, "results/c3 passed the validity check; confirm they are real Colab outputs"
+
+
+# ------------------------------------------------------------------ static site (the public front end)
+
+@pytest.fixture(scope="module")
+def built_site(tmp_path_factory):
+    out = tmp_path_factory.mktemp("site") / "site"
+    site.build(out)
+    return out, (out / "index.html").read_text(encoding="utf-8"), json.loads((out / "data" / "site.json").read_text(encoding="utf-8"))
+
+
+def test_static_site_tables_are_the_tested_tables(built_site):
+    _, page, _ = built_site
+    for table in (app.pilot_table(D["pilot_metrics"]), app.c1_table(D["c1_metrics"]),
+                  app.c2_table(D["c2_metrics"]), app.c2_mcnemar_table(D["c2_metrics"])):
+        assert app.html_table(table) in page
+    for b in app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"]):
+        assert site.md_inline(b) in page
+
+
+def test_static_site_charts_match_source(built_site):
+    _, _, data = built_site
+    c2 = src_json("c2_metrics")
+    for m in cfg.MODELS:
+        name = cfg.MODELS[m]["name"]
+        bars = {t["name"]: t for t in data["charts"]["c2"]["data"]}
+        assert bars[name]["x"] == [c2["models"][m][k]["value"] for k in app.C2_CHART]
+        pilot = {t["name"]: t for t in data["charts"]["pilot"]["data"]}
+        mets = src_json("pilot_metrics")["models"][cfg.PILOT_MODEL_KEYS[m]]["metrics"]
+        assert pilot[name]["y"] == [mets[k]["value"] for k in app.PILOT_CHART_KEYS]
+
+
+def test_static_site_per_tile_views(built_site):
+    out, _, data = built_site
+    for exp, conds in (("c1", list(cfg.CONDITIONS)), ("c2", ["orig", "flood_only_removed"])):
+        assert set(data[f"{exp}_answers_html"]) == set(D[f"{exp}_answers"])
+        for tid, a in D[f"{exp}_answers"].items():
+            assert data[f"{exp}_answers_html"][tid] == app.html_table(app.answers_frame(a, conds))
+    for tid, t in data["tiles"].items():
+        assert t["stats_html"] == site.md(app.tile_stats_md(D["index"]["tiles"][tid]))
+        for k in t["images"]:
+            assert (out / "assets" / f"{tid}_{k}.png").exists()
+
+
+def test_static_site_hides_c3_results_unless_published(built_site):
+    _, page, data = built_site
+    published = D["c3_status"]["results_published"]
+    assert ("c3_answers_html" in data) is published
+    assert ("Table VI" in page) is published and ("Table VII" in page) is published
+    assert "c3" in data["charts"] if published else "c3" not in data["charts"]
+    assert "kappa" not in page.lower() and "regex_sanity" not in page

@@ -1,7 +1,8 @@
 # Updating the results shown in the live demo
 
-The demo (`demo/`) is built from `results/` by `scripts/build_demo.py` and deployed to the
-Hugging Face Space by GitHub Actions (`.github/workflows/deploy_space.yml`) on every push to `main`
+The demo (`demo/`) is built from `results/` by `scripts/build_demo.py`, rendered as a static site
+by `scripts/build_static_site.py` (into `site/`, not committed) and deployed to the free Static
+Space https://huggingface.co/spaces/ridhi02/vlm-flood-hallucination by GitHub Actions (`.github/workflows/deploy_space.yml`) on every push to `main`
 that touches `results/`, `demo/` or `scripts/`. The build and the tests must pass before anything
 is deployed. Every number on the site is read from the files below, never typed in by hand.
 
@@ -34,7 +35,8 @@ Re-scoring C1, C2 or C3 needs `data/` (built by `download_data.py`, `oversample_
    `score_c2.py`, `score_c2_extended.py`, `score_c3.py`) is re-run automatically and the metrics in
    `results/` are rewritten. Anything missing stops the build with an error.
 3. **Test:** `python -m pytest tests/ -q` (checks every displayed number against `results/`).
-4. **Look at it:** `python demo/app.py` and open http://127.0.0.1:7860.
+4. **Look at it:** `python scripts/build_static_site.py`, then `python -m http.server 8000 -d site`
+   and open http://127.0.0.1:8000 (or run the Gradio version: `python demo/app.py`).
 5. **Commit and push** the changed `results/` files together with the updated `demo/data/`:
    ```bash
    git add results/ demo/ && git commit -m "Update C3 results" && git push
@@ -71,5 +73,6 @@ python scripts/build_demo.py --export-assets
 
 ```bash
 hf auth login                      # paste a write token when asked; never commit it
-python scripts/deploy_space.py     # uploads demo/ to the Space in demo/config.py
+python scripts/build_demo.py && python -m pytest tests/ -q && python scripts/build_static_site.py
+python scripts/deploy_space.py     # uploads site/ to the Space in demo/config.py
 ```
