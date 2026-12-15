@@ -5,13 +5,18 @@ ROOT = Path(__file__).resolve().parent
 
 # --- Paths ---
 DATA_DIR = ROOT / "data"
-RAW_DIR = DATA_DIR / "raw"
+
+# Check local DATA_DIR first, fall back to sibling project data directory if present
+ALT_DATA_DIR = ROOT.parent.parent / "NLP SEM PROJECT" / "vlm_research" / "data"
+_SRC_DIR = DATA_DIR if (DATA_DIR / "raw").exists() else (ALT_DATA_DIR if (ALT_DATA_DIR / "raw").exists() else DATA_DIR)
+
+RAW_DIR = _SRC_DIR / "raw"
 SEN1FLOODS_DIR = RAW_DIR / "sen1floods11_v1.1"
 S2_DIR = SEN1FLOODS_DIR / "data" / "S2L1CHand"   # 13-band L1C, files named <id>_S2Hand.tif
 LABEL_DIR = SEN1FLOODS_DIR / "data" / "LabelHand"  # files named <id>_LabelHand.tif
-PROCESSED_DIR = DATA_DIR / "processed"
-PROCESSED_128_DIR = DATA_DIR / "processed_128"
-PROCESSED_128_COVERED_DIR = DATA_DIR / "processed_128_covered"
+PROCESSED_DIR = _SRC_DIR / "processed"
+PROCESSED_128_DIR = _SRC_DIR / "processed_128"
+PROCESSED_128_COVERED_DIR = _SRC_DIR / "processed_128_covered"
 RESULTS_DIR = ROOT / "results"
 FIGURES_DIR = RESULTS_DIR / "figures"
 

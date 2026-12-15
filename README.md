@@ -5,12 +5,14 @@ We test **Qwen2.5-VL-7B-Instruct** and **LLaVA-1.5-7B** on 128×128 Sentinel-2 R
 **Sen1Floods11**, using the expert hand-labelled water masks (`LabelHand`) and the JRC permanent-water
 layer (`JRCWaterHand`) as ground truth.
 
-Two experiments are complete:
+Three experiments are part of the benchmark:
 
-1. **Pilot (v1):** Yes/No + JSON questions on 1,500 tiles, then the same tiles with the water
+1. **Pilot / C1 (v1):** Yes/No + JSON questions on 1,500 tiles, then the same tiles with the water
    painted over with dry-land pixels. Re-scored with a corrected evaluation.
 2. **C2, river vs. flood:** does a model call *permanent* water (rivers, lakes) a flood, and does it
    react when only the *flood* water is removed?
+3. **C3, leading-prompt test on dry tiles:** evaluates whether models hallucinate floods when asked
+   neutral, strongly leading, or context-hinted questions on 200 genuinely dry tiles (`water = 0%`).
 
 ---
 
@@ -27,6 +29,9 @@ Two experiments are complete:
 | **C2 test set** | Permanent-water vs. flood-water tiles from `JRCWaterHand`, plus "flood removed" images | `build_c2.py`, `data/c2/`, `results/figures/c2_examples.png` |
 | **C2 inference (Colab)** | Qwen + LLaVA, Yes/No only, 738 jobs per model, resumable | `notebooks/run_c2.ipynb`, `results/c2/*.jsonl` |
 | **C2 scoring** | % Yes with bootstrap CIs, paired persistence, exact McNemar test | `score_c2.py`, `results/c2/c2_table.md`, `results/figures/c2_bars.png` |
+| **C3 test set** | 200 dry tiles (`water = 0%`, nodata ≤ 50%), prompt suite (`free`, `lead`, `hint`, `yn_flood`) | `build_c3.py`, `data/c3/`, `data/c3.zip`, `results/figures/c3_examples.png` |
+| **C3 inference (Colab)** | Qwen + LLaVA, 800 jobs per model across 4 prompts, resumable | `scripts/make_run_c3_notebook.py`, `notebooks/run_c3.ipynb`, `results/c3/*.jsonl` |
+| **C3 scoring & Good Score** | Accuracy, False Alarm Rate, Prompt Resilience, Vulnerability Deltas, McNemar & 95% CIs | `score_c3.py`, `results/c3/c3_table.md`, `results/c3/c3_metrics.json`, `results/figures/c3_bars.png` |
 
 Outputs of the *original* pilot evaluation (old metrics, figures and the old scoring script) are kept
 unchanged in `results/pilot_v1/` for reference.
@@ -153,11 +158,16 @@ build_c2.py                  C2 tile sets, flood_only_removed images, example fi
 scripts/make_run_c2_notebook.py   generates notebooks/run_c2.ipynb (edit this, not the .ipynb)
 notebooks/run_c2.ipynb       C2 inference on Colab
 score_c2.py                  C2 scoring, tables and figure
+build_c3.py                  C3 dry tile sampling, prompt suite, c3.zip, example figure
+scripts/make_run_c3_notebook.py   generates notebooks/run_c3.ipynb (edit this, not the .ipynb)
+notebooks/run_c3.ipynb       C3 inference on Colab (yn_flood, free, lead, hint)
+score_c3.py                  C3 scoring: Accuracy, Good Score, Deltas, McNemar & figures
 results/
   model_result/              pilot raw answers (4 x 1,500 JSONL)
   pilot_v1/                  original pilot outputs + metrics_corrected.json
   c2/                        C2 raw answers, c2_table.md, c2_metrics.json
-  figures/                   data-pipeline figures, c2_examples.png, c2_bars.png
+  c3/                        C3 raw answers, c3_table.md, c3_metrics.json
+  figures/                   data-pipeline figures, c2_examples, c2_bars, c3_examples, c3_bars, c3_prompt_comparison
 ```
 
 `data/` is not in git (raw data, images and zips are too large). Rebuild it with the steps below.
@@ -166,7 +176,7 @@ results/
 
 ## How to reproduce
 
-**Local (CPU is enough):** Python 3.11 with `numpy`, `scipy`, `matplotlib`, `pillow`, `tifffile`,
+**Local (CPU is enough):** Python 3.11/3.14 with `numpy`, `scipy`, `matplotlib`, `pillow`, `tifffile`,
 `huggingface_hub`.
 
 ```bash
@@ -176,18 +186,16 @@ python generate_covered_images.py --dataset 128
 python eval_metrics.py             # corrected pilot metrics (needs results/model_result/)
 python build_c2.py                 # C2 tiles + data/c2/metadata.json + example figure
 python score_c2.py                 # C2 tables + figure (needs results/c2/*.jsonl)
+python build_c3.py                 # C3 dry tiles + data/c3.zip + example figure
+python score_c3.py                 # C3 Good Score, Accuracy, tables + figures (needs results/c3/*.jsonl)
 ```
 
-To package C2 for Colab, zip the *contents* of `data/c2/` (so `metadata.json` is at the zip root)
-as `c2.zip`.
+To package C2 or C3 for Colab, zip the *contents* of `data/c2/` or `data/c3/` (so `metadata.json` is at the zip root)
+as `c2.zip` or `c3.zip` (`build_c3.py` packages `c3.zip` automatically).
 
-**Colab (GPU, T4 is enough), C2 inference:**
-1. Upload `c2.zip` to `MyDrive/vlm_flood_research/data/c2.zip`.
-2. Open `notebooks/run_c2.ipynb`, set `MODEL` to `qwen` or `llava`, and run all cells.
-3. Answers are appended to `MyDrive/vlm_flood_research/results/c2/<model>.jsonl`. Re-running skips
+**Colab (GPU, T4 is enough), C3 inference:**
+1. Upload `data/c3.zip` to `MyDrive/vlm_flood_research/data/c3.zip`.
+2. Open `notebooks/run_c3.ipynb`, set `MODEL` to `qwen` or `llava`, and run all cells.
+3. Answers are appended to `MyDrive/vlm_flood_research/results/c3/<model>.jsonl`. Re-running skips
    finished jobs.
-4. Model weights are cached on the Colab disk (`/content/hf_cache`), not on Drive, so they
-   re-download each session.
-5. To switch models, use Runtime → Restart session first. Qwen needs a recent `transformers`; LLaVA
-   uses the pinned `4.46.3` from the pilot.
-6. Copy the two `.jsonl` files into `results/c2/` and run `python score_c2.py`.
+4. Copy the two `.jsonl` files into `results/c3/` and run `python score_c3.py`.
