@@ -206,10 +206,14 @@ todo = [j for j in jobs if j["job_id"] not in done]
 print(f"Starting batch inference: {len(todo)} jobs remaining...")
 
 start_time = time.time()
-with open(OUT_FILE, "a", encoding="utf-8") as out_f:
+with open(OUT_FILE, "a", encoding="utf-8", buffering=1) as out_f:
     for i, j in enumerate(todo, 1):
         t0 = time.time()
-        ans = infer(j["image"], j["prompt_text"], max_new_tokens=j["max_new_tokens"])
+        try:
+            ans = infer(j["image"], j["prompt_text"], max_new_tokens=j["max_new_tokens"])
+        except Exception as e:
+            print(f"ERROR {j['job_id']}: {e}")
+            continue
         latency = round(time.time() - t0, 3)
 
         rec = {
