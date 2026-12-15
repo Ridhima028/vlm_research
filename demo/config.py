@@ -71,7 +71,7 @@ EXAMPLE_TILE = "Bolivia_129334_r1_c0"
 C3_MIN_DISTINCT_FREE_TEXT = 50   # per model, over the free / lead / hint answers
 
 # --- Hugging Face Space (owner/name), used by scripts/deploy_space.py ---
-HF_SPACE_ID = "Ridhima028/vlm-flood-hallucination"
+HF_SPACE_ID = "ridhi02/vlm-flood-hallucination"
 
 # --- Labels ---
 TITLE = "Hallucination in Vision-Language Models for Flood Mapping: Qwen vs. LLaVA on Sen1Floods11"
