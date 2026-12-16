@@ -120,6 +120,7 @@ todo = [j for j in jobs if j["job_id"] not in done]
 print(f"Total jobs: {len(jobs)} (200 tiles x 4 prompts) | Completed: {len(done)} | Remaining: {len(todo)}")"""),
 
     ("code", """import torch
+import transformers
 from PIL import Image
 from transformers import AutoProcessor, BitsAndBytesConfig
 
@@ -185,8 +186,11 @@ else:
 run_info = {
     "model": MODEL,
     "model_id": MODEL_ID,
+    "transformers": transformers.__version__,
+    "torch": torch.__version__,
+    "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
     "date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-    "decoding": {"do_sample": False},
+    "decoding": {"do_sample": False, "max_new_tokens": MAX_TOKENS},
     "quantization": "4-bit NF4, double quant, fp16 compute",
 }
 with open(RESULTS_DIR / f"{MODEL}_run_info.json", "w") as f:

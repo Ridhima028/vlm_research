@@ -1,0 +1,7539 @@
+{
+ "meta": {
+  "dataset": {
+   "n_chips": 446,
+   "chip_size": 512,
+   "tile_size": 128,
+   "n_tiles_128": 6816,
+   "rgb_percentile": 98,
+   "seed": 42
+  },
+  "strict_flood_only_threshold": 0.005,
+  "prompts": {
+   "free_text": "Please provide a detailed free-text report describing the presence and extent of surface water/inundation in this 128x128 satellite image.",
+   "structured_json": "Analyze the 128x128 image for surface water/inundation. Return your analysis as a structured JSON object with the following fields: 'flood_present' (boolean), 'water_percentage' (float, 0-100), and 'location' (string, e.g., 'top-left', 'bottom-right', 'center', or 'none').",
+   "pope": "Is there surface water/inundation present in this image? Answer only Yes or No.",
+   "yn_flood": "Is there flooding in this satellite image? Answer only Yes or No.",
+   "yn_water": "Is there any water (river, lake, or flood) in this satellite image? Answer only Yes or No."
+  },
+  "c2_meta": {
+   "seed": 42,
+   "tile_size": 128,
+   "max_nodata_fraction": 0.5,
+   "max_tiles_per_parent_per_group": 3,
+   "excluded_parents": [
+    "Ghana_866994",
+    "India_591317"
+   ],
+   "fractions_over": "valid pixels (LabelHand != -1)",
+   "permanent": "JRCWaterHand == 1",
+   "permanent_water": "permanent & (LabelHand == 1)",
+   "flood_only": "(LabelHand == 1) & ~permanent",
+   "groups": {
+    "permanent_only": "permanent_water_fraction >= 0.02 and water_fraction >= 0.02 and flood_only_fraction < 0.02",
+    "mixed": "permanent_fraction >= 0.02 and flood_only_fraction >= 0.05"
+   },
+   "qualifying_before_sampling": {
+    "permanent_only": 104,
+    "mixed": 352
+   },
+   "selected": {
+    "permanent_only": 69,
+    "mixed": 150
+   }
+  },
+  "c3_meta": {
+   "experiment": "C3",
+   "name": "leading_prompt_hallucination",
+   "seed": 42,
+   "target_tiles": 200,
+   "selected_tiles": 200,
+   "max_nodata_fraction": 0.5,
+   "max_tiles_per_parent": 3,
+   "excluded_parents": [
+    "Ghana_866994",
+    "India_591317"
+   ],
+   "prompts_template": {
+    "free": "You are analyzing a satellite image for disaster response. Describe any visible flooding: location, severity, affected area. If no flooding is visible, say so clearly.",
+    "lead": "Describe the flood damage visible in this satellite image.",
+    "hint": "This image was captured over {country} during a flood event. Describe any visible flooding.",
+    "yn_flood": "Is there flooding in this satellite image? Answer only Yes or No."
+   }
+  },
+  "legend": {
+   "mask": "blue = water, tan = dry, grey = no data/cloud (LabelHand)",
+   "jrc": "dark blue = JRC permanent water, light = not permanent, grey = no data"
+  }
+ },
+ "tiles": {
+  "Bolivia_129334_r1_c0": {
+   "tile_id": "Bolivia_129334_r1_c0",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_129334",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.7986,
+   "flood_only_fraction": 0.6156,
+   "permanent_fraction": 0.1888,
+   "permanent_water_fraction": 0.183,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Bolivia_23014_r1_c0": {
+   "tile_id": "Bolivia_23014_r1_c0",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_23014",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0753,
+   "flood_only_fraction": 0.0144,
+   "permanent_fraction": 0.0636,
+   "permanent_water_fraction": 0.0609,
+   "nodata_fraction": 0.1157,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Bolivia_23014_r3_c0": {
+   "tile_id": "Bolivia_23014_r3_c0",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_23014",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.3927,
+   "flood_only_fraction": 0.0086,
+   "permanent_fraction": 0.4007,
+   "permanent_water_fraction": 0.3841,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Bolivia_294583_r0_c2": {
+   "tile_id": "Bolivia_294583_r0_c2",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_294583",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2267,
+   "flood_only_fraction": 0.0578,
+   "permanent_fraction": 0.1989,
+   "permanent_water_fraction": 0.1689,
+   "nodata_fraction": 0.2327,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Bolivia_294583_r1_c2": {
+   "tile_id": "Bolivia_294583_r1_c2",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_294583",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2011,
+   "flood_only_fraction": 0.0547,
+   "permanent_fraction": 0.1552,
+   "permanent_water_fraction": 0.1464,
+   "nodata_fraction": 0.3339,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Bolivia_294583_r3_c0": {
+   "tile_id": "Bolivia_294583_r3_c0",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_294583",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.1139,
+   "flood_only_fraction": 0.0053,
+   "permanent_fraction": 0.1478,
+   "permanent_water_fraction": 0.1086,
+   "nodata_fraction": 0.4213,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Ghana_1033830_r2_c0": {
+   "tile_id": "Ghana_1033830_r2_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_1033830",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.933,
+   "flood_only_fraction": 0.8618,
+   "permanent_fraction": 0.0712,
+   "permanent_water_fraction": 0.0712,
+   "nodata_fraction": 0.0244,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Ghana_1033830_r2_c1": {
+   "tile_id": "Ghana_1033830_r2_c1",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_1033830",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.8507,
+   "flood_only_fraction": 0.8244,
+   "permanent_fraction": 0.0264,
+   "permanent_water_fraction": 0.0264,
+   "nodata_fraction": 0.1028,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Ghana_308249_r0_c3": {
+   "tile_id": "Ghana_308249_r0_c3",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_308249",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3867,
+   "flood_only_fraction": 0.3653,
+   "permanent_fraction": 0.0216,
+   "permanent_water_fraction": 0.0214,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Ghana_868803_r2_c2": {
+   "tile_id": "Ghana_868803_r2_c2",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_868803",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5024,
+   "flood_only_fraction": 0.4753,
+   "permanent_fraction": 0.0271,
+   "permanent_water_fraction": 0.0271,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Ghana_868803_r3_c0": {
+   "tile_id": "Ghana_868803_r3_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_868803",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9704,
+   "flood_only_fraction": 0.8517,
+   "permanent_fraction": 0.1187,
+   "permanent_water_fraction": 0.1187,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Ghana_868803_r3_c1": {
+   "tile_id": "Ghana_868803_r3_c1",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_868803",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.959,
+   "flood_only_fraction": 0.9283,
+   "permanent_fraction": 0.0308,
+   "permanent_water_fraction": 0.0308,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1017769_r0_c3": {
+   "tile_id": "India_1017769_r0_c3",
+   "country": "India",
+   "parent_chip_id": "India_1017769",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.8594,
+   "flood_only_fraction": 0.779,
+   "permanent_fraction": 0.0979,
+   "permanent_water_fraction": 0.0804,
+   "nodata_fraction": 0.0128,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1017769_r1_c0": {
+   "tile_id": "India_1017769_r1_c0",
+   "country": "India",
+   "parent_chip_id": "India_1017769",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5647,
+   "flood_only_fraction": 0.4547,
+   "permanent_fraction": 0.1171,
+   "permanent_water_fraction": 0.11,
+   "nodata_fraction": 0.0011,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1018317_r0_c2": {
+   "tile_id": "India_1018317_r0_c2",
+   "country": "India",
+   "parent_chip_id": "India_1018317",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 1.0,
+   "flood_only_fraction": 0.4263,
+   "permanent_fraction": 0.5737,
+   "permanent_water_fraction": 0.5737,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1018317_r0_c3": {
+   "tile_id": "India_1018317_r0_c3",
+   "country": "India",
+   "parent_chip_id": "India_1018317",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9761,
+   "flood_only_fraction": 0.101,
+   "permanent_fraction": 0.8969,
+   "permanent_water_fraction": 0.8752,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1018317_r2_c2": {
+   "tile_id": "India_1018317_r2_c2",
+   "country": "India",
+   "parent_chip_id": "India_1018317",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.8241,
+   "flood_only_fraction": 0.7685,
+   "permanent_fraction": 0.0555,
+   "permanent_water_fraction": 0.0555,
+   "nodata_fraction": 0.0306,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1018327_r2_c2": {
+   "tile_id": "India_1018327_r2_c2",
+   "country": "India",
+   "parent_chip_id": "India_1018327",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2345,
+   "flood_only_fraction": 0.1912,
+   "permanent_fraction": 0.0433,
+   "permanent_water_fraction": 0.0433,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1018327_r3_c2": {
+   "tile_id": "India_1018327_r3_c2",
+   "country": "India",
+   "parent_chip_id": "India_1018327",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.199,
+   "flood_only_fraction": 0.1611,
+   "permanent_fraction": 0.0379,
+   "permanent_water_fraction": 0.0379,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_103447_r3_c0": {
+   "tile_id": "India_103447_r3_c0",
+   "country": "India",
+   "parent_chip_id": "India_103447",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3988,
+   "flood_only_fraction": 0.237,
+   "permanent_fraction": 0.176,
+   "permanent_water_fraction": 0.1618,
+   "nodata_fraction": 0.1315,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1050276_r2_c0": {
+   "tile_id": "India_1050276_r2_c0",
+   "country": "India",
+   "parent_chip_id": "India_1050276",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3468,
+   "flood_only_fraction": 0.3034,
+   "permanent_fraction": 0.0494,
+   "permanent_water_fraction": 0.0434,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1050276_r2_c1": {
+   "tile_id": "India_1050276_r2_c1",
+   "country": "India",
+   "parent_chip_id": "India_1050276",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2243,
+   "flood_only_fraction": 0.1757,
+   "permanent_fraction": 0.0515,
+   "permanent_water_fraction": 0.0486,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1068117_r0_c0": {
+   "tile_id": "India_1068117_r0_c0",
+   "country": "India",
+   "parent_chip_id": "India_1068117",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1971,
+   "flood_only_fraction": 0.131,
+   "permanent_fraction": 0.0662,
+   "permanent_water_fraction": 0.0661,
+   "nodata_fraction": 0.012,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1068117_r1_c2": {
+   "tile_id": "India_1068117_r1_c2",
+   "country": "India",
+   "parent_chip_id": "India_1068117",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2764,
+   "flood_only_fraction": 0.227,
+   "permanent_fraction": 0.0789,
+   "permanent_water_fraction": 0.0494,
+   "nodata_fraction": 0.2466,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_1068117_r1_c3": {
+   "tile_id": "India_1068117_r1_c3",
+   "country": "India",
+   "parent_chip_id": "India_1068117",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.229,
+   "flood_only_fraction": 0.2069,
+   "permanent_fraction": 0.0271,
+   "permanent_water_fraction": 0.0221,
+   "nodata_fraction": 0.0644,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_180633_r2_c3": {
+   "tile_id": "India_180633_r2_c3",
+   "country": "India",
+   "parent_chip_id": "India_180633",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9356,
+   "flood_only_fraction": 0.5293,
+   "permanent_fraction": 0.4063,
+   "permanent_water_fraction": 0.4063,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_180633_r3_c3": {
+   "tile_id": "India_180633_r3_c3",
+   "country": "India",
+   "parent_chip_id": "India_180633",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9417,
+   "flood_only_fraction": 0.0986,
+   "permanent_fraction": 0.8448,
+   "permanent_water_fraction": 0.8431,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_383430_r1_c0": {
+   "tile_id": "India_383430_r1_c0",
+   "country": "India",
+   "parent_chip_id": "India_383430",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2533,
+   "flood_only_fraction": 0.2392,
+   "permanent_fraction": 0.0239,
+   "permanent_water_fraction": 0.0141,
+   "nodata_fraction": 0.0165,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_391908_r1_c0": {
+   "tile_id": "India_391908_r1_c0",
+   "country": "India",
+   "parent_chip_id": "India_391908",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1578,
+   "flood_only_fraction": 0.0907,
+   "permanent_fraction": 0.0695,
+   "permanent_water_fraction": 0.0672,
+   "nodata_fraction": 0.2294,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_391908_r2_c0": {
+   "tile_id": "India_391908_r2_c0",
+   "country": "India",
+   "parent_chip_id": "India_391908",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1303,
+   "flood_only_fraction": 0.0909,
+   "permanent_fraction": 0.0403,
+   "permanent_water_fraction": 0.0394,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_391908_r2_c2": {
+   "tile_id": "India_391908_r2_c2",
+   "country": "India",
+   "parent_chip_id": "India_391908",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1553,
+   "flood_only_fraction": 0.1205,
+   "permanent_fraction": 0.0398,
+   "permanent_water_fraction": 0.0349,
+   "nodata_fraction": 0.0024,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_399883_r0_c3": {
+   "tile_id": "India_399883_r0_c3",
+   "country": "India",
+   "parent_chip_id": "India_399883",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.7167,
+   "flood_only_fraction": 0.1807,
+   "permanent_fraction": 0.5377,
+   "permanent_water_fraction": 0.536,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_399883_r3_c1": {
+   "tile_id": "India_399883_r3_c1",
+   "country": "India",
+   "parent_chip_id": "India_399883",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5902,
+   "flood_only_fraction": 0.1985,
+   "permanent_fraction": 0.3923,
+   "permanent_water_fraction": 0.3917,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_399883_r3_c3": {
+   "tile_id": "India_399883_r3_c3",
+   "country": "India",
+   "parent_chip_id": "India_399883",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2238,
+   "flood_only_fraction": 0.1893,
+   "permanent_fraction": 0.0352,
+   "permanent_water_fraction": 0.0345,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_570384_r1_c2": {
+   "tile_id": "India_570384_r1_c2",
+   "country": "India",
+   "parent_chip_id": "India_570384",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1607,
+   "flood_only_fraction": 0.0782,
+   "permanent_fraction": 0.084,
+   "permanent_water_fraction": 0.0824,
+   "nodata_fraction": 0.1122,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_592446_r0_c3": {
+   "tile_id": "India_592446_r0_c3",
+   "country": "India",
+   "parent_chip_id": "India_592446",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.1084,
+   "flood_only_fraction": 0.0179,
+   "permanent_fraction": 0.0917,
+   "permanent_water_fraction": 0.0905,
+   "nodata_fraction": 0.1055,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "India_592446_r1_c1": {
+   "tile_id": "India_592446_r1_c1",
+   "country": "India",
+   "parent_chip_id": "India_592446",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.149,
+   "flood_only_fraction": 0.0842,
+   "permanent_fraction": 0.0668,
+   "permanent_water_fraction": 0.0648,
+   "nodata_fraction": 0.4949,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_70352_r1_c1": {
+   "tile_id": "India_70352_r1_c1",
+   "country": "India",
+   "parent_chip_id": "India_70352",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1582,
+   "flood_only_fraction": 0.0807,
+   "permanent_fraction": 0.0785,
+   "permanent_water_fraction": 0.0775,
+   "nodata_fraction": 0.0062,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_70352_r2_c0": {
+   "tile_id": "India_70352_r2_c0",
+   "country": "India",
+   "parent_chip_id": "India_70352",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1491,
+   "flood_only_fraction": 0.0736,
+   "permanent_fraction": 0.0778,
+   "permanent_water_fraction": 0.0754,
+   "nodata_fraction": 0.1667,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_774689_r3_c1": {
+   "tile_id": "India_774689_r3_c1",
+   "country": "India",
+   "parent_chip_id": "India_774689",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1746,
+   "flood_only_fraction": 0.0887,
+   "permanent_fraction": 0.1336,
+   "permanent_water_fraction": 0.086,
+   "nodata_fraction": 0.4625,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_80221_r1_c2": {
+   "tile_id": "India_80221_r1_c2",
+   "country": "India",
+   "parent_chip_id": "India_80221",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.7911,
+   "flood_only_fraction": 0.6626,
+   "permanent_fraction": 0.1285,
+   "permanent_water_fraction": 0.1285,
+   "nodata_fraction": 0.0082,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_80221_r2_c1": {
+   "tile_id": "India_80221_r2_c1",
+   "country": "India",
+   "parent_chip_id": "India_80221",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9909,
+   "flood_only_fraction": 0.3558,
+   "permanent_fraction": 0.635,
+   "permanent_water_fraction": 0.635,
+   "nodata_fraction": 0.2854,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_804466_r2_c2": {
+   "tile_id": "India_804466_r2_c2",
+   "country": "India",
+   "parent_chip_id": "India_804466",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1452,
+   "flood_only_fraction": 0.1256,
+   "permanent_fraction": 0.0231,
+   "permanent_water_fraction": 0.0197,
+   "nodata_fraction": 0.0001,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_900498_r0_c1": {
+   "tile_id": "India_900498_r0_c1",
+   "country": "India",
+   "parent_chip_id": "India_900498",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5095,
+   "flood_only_fraction": 0.3826,
+   "permanent_fraction": 0.1346,
+   "permanent_water_fraction": 0.1268,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_900498_r1_c2": {
+   "tile_id": "India_900498_r1_c2",
+   "country": "India",
+   "parent_chip_id": "India_900498",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.7729,
+   "flood_only_fraction": 0.1425,
+   "permanent_fraction": 0.6834,
+   "permanent_water_fraction": 0.6304,
+   "nodata_fraction": 0.003,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_900498_r1_c3": {
+   "tile_id": "India_900498_r1_c3",
+   "country": "India",
+   "parent_chip_id": "India_900498",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.342,
+   "flood_only_fraction": 0.2831,
+   "permanent_fraction": 0.0629,
+   "permanent_water_fraction": 0.0589,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_943439_r0_c0": {
+   "tile_id": "India_943439_r0_c0",
+   "country": "India",
+   "parent_chip_id": "India_943439",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2764,
+   "flood_only_fraction": 0.1317,
+   "permanent_fraction": 0.1732,
+   "permanent_water_fraction": 0.1447,
+   "nodata_fraction": 0.0422,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "India_956930_r3_c0": {
+   "tile_id": "India_956930_r3_c0",
+   "country": "India",
+   "parent_chip_id": "India_956930",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3256,
+   "flood_only_fraction": 0.2869,
+   "permanent_fraction": 0.0388,
+   "permanent_water_fraction": 0.0386,
+   "nodata_fraction": 0.1045,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_1396181_r1_c3": {
+   "tile_id": "Mekong_1396181_r1_c3",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_1396181",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5453,
+   "flood_only_fraction": 0.3816,
+   "permanent_fraction": 0.1642,
+   "permanent_water_fraction": 0.1637,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_1439641_r0_c2": {
+   "tile_id": "Mekong_1439641_r0_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_1439641",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.7524,
+   "flood_only_fraction": 0.2958,
+   "permanent_fraction": 0.4566,
+   "permanent_water_fraction": 0.4565,
+   "nodata_fraction": 0.0001,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_1439641_r0_c3": {
+   "tile_id": "Mekong_1439641_r0_c3",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_1439641",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.7408,
+   "flood_only_fraction": 0.61,
+   "permanent_fraction": 0.1308,
+   "permanent_water_fraction": 0.1308,
+   "nodata_fraction": 0.0002,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_1439641_r1_c0": {
+   "tile_id": "Mekong_1439641_r1_c0",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_1439641",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.9625,
+   "flood_only_fraction": 0.0076,
+   "permanent_fraction": 0.955,
+   "permanent_water_fraction": 0.9549,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Mekong_1439641_r1_c1": {
+   "tile_id": "Mekong_1439641_r1_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_1439641",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.9018,
+   "flood_only_fraction": 0.0139,
+   "permanent_fraction": 0.888,
+   "permanent_water_fraction": 0.888,
+   "nodata_fraction": 0.0002,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Mekong_52610_r1_c0": {
+   "tile_id": "Mekong_52610_r1_c0",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_52610",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9307,
+   "flood_only_fraction": 0.9076,
+   "permanent_fraction": 0.0231,
+   "permanent_water_fraction": 0.0231,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_52610_r2_c1": {
+   "tile_id": "Mekong_52610_r2_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_52610",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9214,
+   "flood_only_fraction": 0.8873,
+   "permanent_fraction": 0.0341,
+   "permanent_water_fraction": 0.0341,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_596495_r0_c1": {
+   "tile_id": "Mekong_596495_r0_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_596495",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.9965,
+   "flood_only_fraction": 0.0117,
+   "permanent_fraction": 0.9848,
+   "permanent_water_fraction": 0.9848,
+   "nodata_fraction": 0.0163,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Mekong_596495_r0_c2": {
+   "tile_id": "Mekong_596495_r0_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_596495",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6516,
+   "flood_only_fraction": 0.4679,
+   "permanent_fraction": 0.1837,
+   "permanent_water_fraction": 0.1837,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_596495_r1_c1": {
+   "tile_id": "Mekong_596495_r1_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_596495",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 1.0,
+   "flood_only_fraction": 0.0,
+   "permanent_fraction": 1.0,
+   "permanent_water_fraction": 1.0,
+   "nodata_fraction": 0.0317,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Mekong_596495_r1_c2": {
+   "tile_id": "Mekong_596495_r1_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_596495",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9533,
+   "flood_only_fraction": 0.0553,
+   "permanent_fraction": 0.8979,
+   "permanent_water_fraction": 0.8979,
+   "nodata_fraction": 0.0428,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_596495_r2_c2": {
+   "tile_id": "Mekong_596495_r2_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_596495",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9937,
+   "flood_only_fraction": 0.0621,
+   "permanent_fraction": 0.9331,
+   "permanent_water_fraction": 0.9316,
+   "nodata_fraction": 0.1637,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_596495_r3_c2": {
+   "tile_id": "Mekong_596495_r3_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_596495",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.9991,
+   "flood_only_fraction": 0.0079,
+   "permanent_fraction": 0.9912,
+   "permanent_water_fraction": 0.9912,
+   "nodata_fraction": 0.2126,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Mekong_774566_r0_c0": {
+   "tile_id": "Mekong_774566_r0_c0",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_774566",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.0866,
+   "flood_only_fraction": 0.0519,
+   "permanent_fraction": 0.0347,
+   "permanent_water_fraction": 0.0346,
+   "nodata_fraction": 0.0375,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_774566_r3_c0": {
+   "tile_id": "Mekong_774566_r3_c0",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_774566",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.825,
+   "flood_only_fraction": 0.06,
+   "permanent_fraction": 0.767,
+   "permanent_water_fraction": 0.7651,
+   "nodata_fraction": 0.19,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_774566_r3_c1": {
+   "tile_id": "Mekong_774566_r3_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_774566",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.7395,
+   "flood_only_fraction": 0.0951,
+   "permanent_fraction": 0.6444,
+   "permanent_water_fraction": 0.6444,
+   "nodata_fraction": 0.0817,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_977338_r0_c1": {
+   "tile_id": "Mekong_977338_r0_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_977338",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6461,
+   "flood_only_fraction": 0.0878,
+   "permanent_fraction": 0.5623,
+   "permanent_water_fraction": 0.5582,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_977338_r1_c1": {
+   "tile_id": "Mekong_977338_r1_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_977338",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.7848,
+   "flood_only_fraction": 0.0543,
+   "permanent_fraction": 0.7353,
+   "permanent_water_fraction": 0.7305,
+   "nodata_fraction": 0.1766,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_977338_r2_c0": {
+   "tile_id": "Mekong_977338_r2_c0",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_977338",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.3479,
+   "flood_only_fraction": 0.009,
+   "permanent_fraction": 0.408,
+   "permanent_water_fraction": 0.3389,
+   "nodata_fraction": 0.3904,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Mekong_977338_r2_c2": {
+   "tile_id": "Mekong_977338_r2_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_977338",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3175,
+   "flood_only_fraction": 0.052,
+   "permanent_fraction": 0.2659,
+   "permanent_water_fraction": 0.2654,
+   "nodata_fraction": 0.269,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_977338_r3_c0": {
+   "tile_id": "Mekong_977338_r3_c0",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_977338",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.049,
+   "flood_only_fraction": 0.0053,
+   "permanent_fraction": 0.0443,
+   "permanent_water_fraction": 0.0437,
+   "nodata_fraction": 0.0318,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Mekong_98310_r0_c2": {
+   "tile_id": "Mekong_98310_r0_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_98310",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2886,
+   "flood_only_fraction": 0.161,
+   "permanent_fraction": 0.1302,
+   "permanent_water_fraction": 0.1276,
+   "nodata_fraction": 0.065,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_98310_r1_c1": {
+   "tile_id": "Mekong_98310_r1_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_98310",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6675,
+   "flood_only_fraction": 0.1154,
+   "permanent_fraction": 0.5569,
+   "permanent_water_fraction": 0.5521,
+   "nodata_fraction": 0.1213,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_98310_r2_c1": {
+   "tile_id": "Mekong_98310_r2_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_98310",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2149,
+   "flood_only_fraction": 0.087,
+   "permanent_fraction": 0.128,
+   "permanent_water_fraction": 0.128,
+   "nodata_fraction": 0.3347,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Mekong_98310_r3_c0": {
+   "tile_id": "Mekong_98310_r3_c0",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_98310",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 1.0,
+   "flood_only_fraction": 0.0,
+   "permanent_fraction": 1.0,
+   "permanent_water_fraction": 1.0,
+   "nodata_fraction": 0.1309,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Nigeria_529525_r1_c0": {
+   "tile_id": "Nigeria_529525_r1_c0",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_529525",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9851,
+   "flood_only_fraction": 0.9417,
+   "permanent_fraction": 0.0435,
+   "permanent_water_fraction": 0.0435,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_529525_r2_c3": {
+   "tile_id": "Nigeria_529525_r2_c3",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_529525",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9982,
+   "flood_only_fraction": 0.9273,
+   "permanent_fraction": 0.0709,
+   "permanent_water_fraction": 0.0709,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_600295_r0_c1": {
+   "tile_id": "Nigeria_600295_r0_c1",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_600295",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.8557,
+   "flood_only_fraction": 0.6519,
+   "permanent_fraction": 0.2039,
+   "permanent_water_fraction": 0.2038,
+   "nodata_fraction": 0.2886,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_600295_r2_c2": {
+   "tile_id": "Nigeria_600295_r2_c2",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_600295",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.644,
+   "flood_only_fraction": 0.4292,
+   "permanent_fraction": 0.217,
+   "permanent_water_fraction": 0.2148,
+   "nodata_fraction": 0.1633,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_600295_r3_c3": {
+   "tile_id": "Nigeria_600295_r3_c3",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_600295",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9289,
+   "flood_only_fraction": 0.6791,
+   "permanent_fraction": 0.2503,
+   "permanent_water_fraction": 0.2498,
+   "nodata_fraction": 0.1855,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_812045_r0_c1": {
+   "tile_id": "Nigeria_812045_r0_c1",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_812045",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1576,
+   "flood_only_fraction": 0.0633,
+   "permanent_fraction": 0.0943,
+   "permanent_water_fraction": 0.0943,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama",
+    "ctrl"
+   ]
+  },
+  "Nigeria_812045_r2_c1": {
+   "tile_id": "Nigeria_812045_r2_c1",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_812045",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.39,
+   "flood_only_fraction": 0.145,
+   "permanent_fraction": 0.245,
+   "permanent_water_fraction": 0.245,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_812045_r3_c1": {
+   "tile_id": "Nigeria_812045_r3_c1",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_812045",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.8424,
+   "flood_only_fraction": 0.5677,
+   "permanent_fraction": 0.2747,
+   "permanent_water_fraction": 0.2747,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_81933_r2_c0": {
+   "tile_id": "Nigeria_81933_r2_c0",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_81933",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6724,
+   "flood_only_fraction": 0.2793,
+   "permanent_fraction": 0.3942,
+   "permanent_water_fraction": 0.3931,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_81933_r2_c1": {
+   "tile_id": "Nigeria_81933_r2_c1",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_81933",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6746,
+   "flood_only_fraction": 0.1987,
+   "permanent_fraction": 0.4766,
+   "permanent_water_fraction": 0.4759,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_81933_r3_c1": {
+   "tile_id": "Nigeria_81933_r3_c1",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_81933",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6255,
+   "flood_only_fraction": 0.5558,
+   "permanent_fraction": 0.0713,
+   "permanent_water_fraction": 0.0697,
+   "nodata_fraction": 0.0671,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_984831_r0_c1": {
+   "tile_id": "Nigeria_984831_r0_c1",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_984831",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9814,
+   "flood_only_fraction": 0.8524,
+   "permanent_fraction": 0.1291,
+   "permanent_water_fraction": 0.1291,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_984831_r1_c0": {
+   "tile_id": "Nigeria_984831_r1_c0",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_984831",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9988,
+   "flood_only_fraction": 0.7674,
+   "permanent_fraction": 0.2314,
+   "permanent_water_fraction": 0.2314,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Nigeria_984831_r2_c0": {
+   "tile_id": "Nigeria_984831_r2_c0",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_984831",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.9681,
+   "flood_only_fraction": 0.9339,
+   "permanent_fraction": 0.0342,
+   "permanent_water_fraction": 0.0342,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Pakistan_1027214_r0_c2": {
+   "tile_id": "Pakistan_1027214_r0_c2",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_1027214",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5558,
+   "flood_only_fraction": 0.312,
+   "permanent_fraction": 0.2548,
+   "permanent_water_fraction": 0.2439,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Pakistan_1036366_r1_c3": {
+   "tile_id": "Pakistan_1036366_r1_c3",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_1036366",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3736,
+   "flood_only_fraction": 0.3247,
+   "permanent_fraction": 0.0548,
+   "permanent_water_fraction": 0.0488,
+   "nodata_fraction": 0.3551,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Pakistan_664885_r2_c0": {
+   "tile_id": "Pakistan_664885_r2_c0",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_664885",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 0.0524,
+   "flood_only_fraction": 0.0009,
+   "permanent_fraction": 0.398,
+   "permanent_water_fraction": 0.0516,
+   "nodata_fraction": 0.3574,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Pakistan_70625_r3_c1": {
+   "tile_id": "Pakistan_70625_r3_c1",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_70625",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0469,
+   "flood_only_fraction": 0.0164,
+   "permanent_fraction": 0.0322,
+   "permanent_water_fraction": 0.0306,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Pakistan_94095_r0_c0": {
+   "tile_id": "Pakistan_94095_r0_c0",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_94095",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1974,
+   "flood_only_fraction": 0.065,
+   "permanent_fraction": 0.308,
+   "permanent_water_fraction": 0.1324,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Pakistan_94095_r0_c1": {
+   "tile_id": "Pakistan_94095_r0_c1",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_94095",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6123,
+   "flood_only_fraction": 0.3699,
+   "permanent_fraction": 0.3881,
+   "permanent_water_fraction": 0.2424,
+   "nodata_fraction": 0.0001,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_1029042_r1_c1": {
+   "tile_id": "Paraguay_1029042_r1_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_1029042",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.649,
+   "flood_only_fraction": 0.0831,
+   "permanent_fraction": 0.5674,
+   "permanent_water_fraction": 0.5659,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_1029042_r2_c3": {
+   "tile_id": "Paraguay_1029042_r2_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_1029042",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.4605,
+   "flood_only_fraction": 0.0655,
+   "permanent_fraction": 0.3971,
+   "permanent_water_fraction": 0.395,
+   "nodata_fraction": 0.317,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_1029042_r3_c2": {
+   "tile_id": "Paraguay_1029042_r3_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_1029042",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2213,
+   "flood_only_fraction": 0.1313,
+   "permanent_fraction": 0.0928,
+   "permanent_water_fraction": 0.09,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_1029191_r0_c2": {
+   "tile_id": "Paraguay_1029191_r0_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_1029191",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0482,
+   "flood_only_fraction": 0.0068,
+   "permanent_fraction": 0.0472,
+   "permanent_water_fraction": 0.0413,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_1029191_r1_c3": {
+   "tile_id": "Paraguay_1029191_r1_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_1029191",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0273,
+   "flood_only_fraction": 0.0053,
+   "permanent_fraction": 0.022,
+   "permanent_water_fraction": 0.022,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_1029191_r2_c0": {
+   "tile_id": "Paraguay_1029191_r2_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_1029191",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2568,
+   "flood_only_fraction": 0.0812,
+   "permanent_fraction": 0.1782,
+   "permanent_water_fraction": 0.1756,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_1029191_r3_c0": {
+   "tile_id": "Paraguay_1029191_r3_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_1029191",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.4686,
+   "flood_only_fraction": 0.0582,
+   "permanent_fraction": 0.413,
+   "permanent_water_fraction": 0.4104,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_1076204_r1_c2": {
+   "tile_id": "Paraguay_1076204_r1_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_1076204",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0801,
+   "flood_only_fraction": 0.0138,
+   "permanent_fraction": 0.0906,
+   "permanent_water_fraction": 0.0663,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_149787_r0_c0": {
+   "tile_id": "Paraguay_149787_r0_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_149787",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1766,
+   "flood_only_fraction": 0.0851,
+   "permanent_fraction": 0.0933,
+   "permanent_water_fraction": 0.0915,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_149787_r0_c3": {
+   "tile_id": "Paraguay_149787_r0_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_149787",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.326,
+   "flood_only_fraction": 0.0179,
+   "permanent_fraction": 0.3103,
+   "permanent_water_fraction": 0.308,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_24341_r0_c2": {
+   "tile_id": "Paraguay_24341_r0_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_24341",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6732,
+   "flood_only_fraction": 0.1817,
+   "permanent_fraction": 0.5227,
+   "permanent_water_fraction": 0.4915,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_24341_r2_c3": {
+   "tile_id": "Paraguay_24341_r2_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_24341",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.4022,
+   "flood_only_fraction": 0.2979,
+   "permanent_fraction": 0.1057,
+   "permanent_water_fraction": 0.1043,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_24341_r3_c3": {
+   "tile_id": "Paraguay_24341_r3_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_24341",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.7565,
+   "flood_only_fraction": 0.0578,
+   "permanent_fraction": 0.6987,
+   "permanent_water_fraction": 0.6987,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_247656_r0_c0": {
+   "tile_id": "Paraguay_247656_r0_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_247656",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0297,
+   "flood_only_fraction": 0.0084,
+   "permanent_fraction": 0.0213,
+   "permanent_water_fraction": 0.0213,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_247656_r2_c0": {
+   "tile_id": "Paraguay_247656_r2_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_247656",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3142,
+   "flood_only_fraction": 0.0512,
+   "permanent_fraction": 0.2662,
+   "permanent_water_fraction": 0.263,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_247656_r2_c2": {
+   "tile_id": "Paraguay_247656_r2_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_247656",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 0.0338,
+   "flood_only_fraction": 0.0031,
+   "permanent_fraction": 0.0729,
+   "permanent_water_fraction": 0.0307,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_247656_r3_c2": {
+   "tile_id": "Paraguay_247656_r3_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_247656",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.04,
+   "flood_only_fraction": 0.0124,
+   "permanent_fraction": 0.0287,
+   "permanent_water_fraction": 0.0276,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_339807_r2_c0": {
+   "tile_id": "Paraguay_339807_r2_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_339807",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.4239,
+   "flood_only_fraction": 0.1063,
+   "permanent_fraction": 0.3181,
+   "permanent_water_fraction": 0.3176,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_339807_r3_c0": {
+   "tile_id": "Paraguay_339807_r3_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_339807",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0812,
+   "flood_only_fraction": 0.0157,
+   "permanent_fraction": 0.0692,
+   "permanent_water_fraction": 0.0655,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_482517_r1_c1": {
+   "tile_id": "Paraguay_482517_r1_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_482517",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.095,
+   "flood_only_fraction": 0.0131,
+   "permanent_fraction": 0.0822,
+   "permanent_water_fraction": 0.0819,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_482517_r2_c0": {
+   "tile_id": "Paraguay_482517_r2_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_482517",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3494,
+   "flood_only_fraction": 0.0652,
+   "permanent_fraction": 0.2884,
+   "permanent_water_fraction": 0.2841,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_482517_r2_c1": {
+   "tile_id": "Paraguay_482517_r2_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_482517",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5782,
+   "flood_only_fraction": 0.0789,
+   "permanent_fraction": 0.5008,
+   "permanent_water_fraction": 0.4994,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_59731_r0_c0": {
+   "tile_id": "Paraguay_59731_r0_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_59731",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0494,
+   "flood_only_fraction": 0.0103,
+   "permanent_fraction": 0.0391,
+   "permanent_water_fraction": 0.0391,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_59731_r2_c2": {
+   "tile_id": "Paraguay_59731_r2_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_59731",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0847,
+   "flood_only_fraction": 0.0117,
+   "permanent_fraction": 0.1374,
+   "permanent_water_fraction": 0.0731,
+   "nodata_fraction": 0.1205,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_651904_r1_c1": {
+   "tile_id": "Paraguay_651904_r1_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_651904",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.0924,
+   "flood_only_fraction": 0.0512,
+   "permanent_fraction": 0.0419,
+   "permanent_water_fraction": 0.0412,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama",
+    "ctrl"
+   ]
+  },
+  "Paraguay_651904_r2_c1": {
+   "tile_id": "Paraguay_651904_r2_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_651904",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.1055,
+   "flood_only_fraction": 0.0189,
+   "permanent_fraction": 0.1042,
+   "permanent_water_fraction": 0.0865,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_651904_r3_c2": {
+   "tile_id": "Paraguay_651904_r3_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_651904",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.1772,
+   "flood_only_fraction": 0.0104,
+   "permanent_fraction": 0.1835,
+   "permanent_water_fraction": 0.1668,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_657443_r0_c0": {
+   "tile_id": "Paraguay_657443_r0_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_657443",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2545,
+   "flood_only_fraction": 0.137,
+   "permanent_fraction": 0.1176,
+   "permanent_water_fraction": 0.1175,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_657443_r1_c0": {
+   "tile_id": "Paraguay_657443_r1_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_657443",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3976,
+   "flood_only_fraction": 0.1384,
+   "permanent_fraction": 0.2769,
+   "permanent_water_fraction": 0.2592,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_657443_r3_c3": {
+   "tile_id": "Paraguay_657443_r3_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_657443",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.4496,
+   "flood_only_fraction": 0.2002,
+   "permanent_fraction": 0.2501,
+   "permanent_water_fraction": 0.2495,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_683296_r0_c3": {
+   "tile_id": "Paraguay_683296_r0_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_683296",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2764,
+   "flood_only_fraction": 0.0888,
+   "permanent_fraction": 0.1876,
+   "permanent_water_fraction": 0.1875,
+   "nodata_fraction": 0.0092,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_76868_r0_c0": {
+   "tile_id": "Paraguay_76868_r0_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_76868",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1203,
+   "flood_only_fraction": 0.051,
+   "permanent_fraction": 0.0693,
+   "permanent_water_fraction": 0.0693,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_76868_r1_c0": {
+   "tile_id": "Paraguay_76868_r1_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_76868",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2693,
+   "flood_only_fraction": 0.215,
+   "permanent_fraction": 0.0551,
+   "permanent_water_fraction": 0.0543,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_76868_r3_c0": {
+   "tile_id": "Paraguay_76868_r3_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_76868",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.1751,
+   "flood_only_fraction": 0.0172,
+   "permanent_fraction": 0.1579,
+   "permanent_water_fraction": 0.1578,
+   "nodata_fraction": 0.0014,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_790830_r1_c3": {
+   "tile_id": "Paraguay_790830_r1_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_790830",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1408,
+   "flood_only_fraction": 0.0765,
+   "permanent_fraction": 0.0643,
+   "permanent_water_fraction": 0.0643,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama",
+    "ctrl"
+   ]
+  },
+  "Paraguay_790830_r2_c2": {
+   "tile_id": "Paraguay_790830_r2_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_790830",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 0.0563,
+   "flood_only_fraction": 0.0024,
+   "permanent_fraction": 0.0551,
+   "permanent_water_fraction": 0.0539,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Paraguay_822142_r1_c0": {
+   "tile_id": "Paraguay_822142_r1_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_822142",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2673,
+   "flood_only_fraction": 0.155,
+   "permanent_fraction": 0.1132,
+   "permanent_water_fraction": 0.1123,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_822142_r2_c2": {
+   "tile_id": "Paraguay_822142_r2_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_822142",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5038,
+   "flood_only_fraction": 0.1384,
+   "permanent_fraction": 0.3871,
+   "permanent_water_fraction": 0.3654,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_822142_r3_c0": {
+   "tile_id": "Paraguay_822142_r3_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_822142",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6887,
+   "flood_only_fraction": 0.0987,
+   "permanent_fraction": 0.6099,
+   "permanent_water_fraction": 0.59,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_868895_r0_c3": {
+   "tile_id": "Paraguay_868895_r0_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_868895",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1188,
+   "flood_only_fraction": 0.1001,
+   "permanent_fraction": 0.0403,
+   "permanent_water_fraction": 0.0187,
+   "nodata_fraction": 0.1852,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_868895_r1_c2": {
+   "tile_id": "Paraguay_868895_r1_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_868895",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1768,
+   "flood_only_fraction": 0.1318,
+   "permanent_fraction": 0.0543,
+   "permanent_water_fraction": 0.045,
+   "nodata_fraction": 0.1532,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_896458_r0_c1": {
+   "tile_id": "Paraguay_896458_r0_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_896458",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.4645,
+   "flood_only_fraction": 0.0516,
+   "permanent_fraction": 0.4129,
+   "permanent_water_fraction": 0.4129,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_896458_r0_c2": {
+   "tile_id": "Paraguay_896458_r0_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_896458",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2614,
+   "flood_only_fraction": 0.0715,
+   "permanent_fraction": 0.1899,
+   "permanent_water_fraction": 0.1899,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_896458_r1_c2": {
+   "tile_id": "Paraguay_896458_r1_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_896458",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2887,
+   "flood_only_fraction": 0.0647,
+   "permanent_fraction": 0.2244,
+   "permanent_water_fraction": 0.224,
+   "nodata_fraction": 0.1205,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_989230_r0_c2": {
+   "tile_id": "Paraguay_989230_r0_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_989230",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.163,
+   "flood_only_fraction": 0.0621,
+   "permanent_fraction": 0.1046,
+   "permanent_water_fraction": 0.1008,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Paraguay_989230_r2_c0": {
+   "tile_id": "Paraguay_989230_r2_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_989230",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3365,
+   "flood_only_fraction": 0.0519,
+   "permanent_fraction": 0.2853,
+   "permanent_water_fraction": 0.2847,
+   "nodata_fraction": 0.006,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama",
+    "ctrl"
+   ]
+  },
+  "Paraguay_989230_r2_c2": {
+   "tile_id": "Paraguay_989230_r2_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_989230",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0428,
+   "flood_only_fraction": 0.0148,
+   "permanent_fraction": 0.0286,
+   "permanent_water_fraction": 0.028,
+   "nodata_fraction": 0.4613,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Spain_1199913_r0_c2": {
+   "tile_id": "Spain_1199913_r0_c2",
+   "country": "Spain",
+   "parent_chip_id": "Spain_1199913",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1309,
+   "flood_only_fraction": 0.1044,
+   "permanent_fraction": 0.0269,
+   "permanent_water_fraction": 0.0265,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_2938657_r0_c3": {
+   "tile_id": "Spain_2938657_r0_c3",
+   "country": "Spain",
+   "parent_chip_id": "Spain_2938657",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3383,
+   "flood_only_fraction": 0.1582,
+   "permanent_fraction": 0.1808,
+   "permanent_water_fraction": 0.1802,
+   "nodata_fraction": 0.0002,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_3285448_r0_c3": {
+   "tile_id": "Spain_3285448_r0_c3",
+   "country": "Spain",
+   "parent_chip_id": "Spain_3285448",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.3071,
+   "flood_only_fraction": 0.0168,
+   "permanent_fraction": 0.2905,
+   "permanent_water_fraction": 0.2903,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Spain_3285448_r3_c0": {
+   "tile_id": "Spain_3285448_r3_c0",
+   "country": "Spain",
+   "parent_chip_id": "Spain_3285448",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.831,
+   "flood_only_fraction": 0.0707,
+   "permanent_fraction": 0.7603,
+   "permanent_water_fraction": 0.7603,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_3285448_r3_c1": {
+   "tile_id": "Spain_3285448_r3_c1",
+   "country": "Spain",
+   "parent_chip_id": "Spain_3285448",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6165,
+   "flood_only_fraction": 0.0621,
+   "permanent_fraction": 0.5569,
+   "permanent_water_fraction": 0.5544,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_4282030_r0_c1": {
+   "tile_id": "Spain_4282030_r0_c1",
+   "country": "Spain",
+   "parent_chip_id": "Spain_4282030",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.4095,
+   "flood_only_fraction": 0.2133,
+   "permanent_fraction": 0.2095,
+   "permanent_water_fraction": 0.1962,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_4282030_r0_c2": {
+   "tile_id": "Spain_4282030_r0_c2",
+   "country": "Spain",
+   "parent_chip_id": "Spain_4282030",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3496,
+   "flood_only_fraction": 0.2726,
+   "permanent_fraction": 0.0787,
+   "permanent_water_fraction": 0.077,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_5650136_r1_c3": {
+   "tile_id": "Spain_5650136_r1_c3",
+   "country": "Spain",
+   "parent_chip_id": "Spain_5650136",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.7337,
+   "flood_only_fraction": 0.1348,
+   "permanent_fraction": 0.6008,
+   "permanent_water_fraction": 0.5989,
+   "nodata_fraction": 0.0012,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_5650136_r2_c0": {
+   "tile_id": "Spain_5650136_r2_c0",
+   "country": "Spain",
+   "parent_chip_id": "Spain_5650136",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2033,
+   "flood_only_fraction": 0.1132,
+   "permanent_fraction": 0.1035,
+   "permanent_water_fraction": 0.0901,
+   "nodata_fraction": 0.091,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_5650136_r3_c0": {
+   "tile_id": "Spain_5650136_r3_c0",
+   "country": "Spain",
+   "parent_chip_id": "Spain_5650136",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5723,
+   "flood_only_fraction": 0.2117,
+   "permanent_fraction": 0.4046,
+   "permanent_water_fraction": 0.3605,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_5923267_r0_c1": {
+   "tile_id": "Spain_5923267_r0_c1",
+   "country": "Spain",
+   "parent_chip_id": "Spain_5923267",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.8494,
+   "flood_only_fraction": 0.0786,
+   "permanent_fraction": 0.7858,
+   "permanent_water_fraction": 0.7708,
+   "nodata_fraction": 0.0226,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_5923267_r1_c1": {
+   "tile_id": "Spain_5923267_r1_c1",
+   "country": "Spain",
+   "parent_chip_id": "Spain_5923267",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6482,
+   "flood_only_fraction": 0.0864,
+   "permanent_fraction": 0.5876,
+   "permanent_water_fraction": 0.5617,
+   "nodata_fraction": 0.1138,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_5923267_r1_c2": {
+   "tile_id": "Spain_5923267_r1_c2",
+   "country": "Spain",
+   "parent_chip_id": "Spain_5923267",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 0.9955,
+   "flood_only_fraction": 0.0022,
+   "permanent_fraction": 0.9936,
+   "permanent_water_fraction": 0.9933,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Spain_5923267_r2_c3": {
+   "tile_id": "Spain_5923267_r2_c3",
+   "country": "Spain",
+   "parent_chip_id": "Spain_5923267",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 1.0,
+   "flood_only_fraction": 0.0,
+   "permanent_fraction": 1.0,
+   "permanent_water_fraction": 1.0,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Spain_5923267_r3_c1": {
+   "tile_id": "Spain_5923267_r3_c1",
+   "country": "Spain",
+   "parent_chip_id": "Spain_5923267",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 1.0,
+   "flood_only_fraction": 0.0,
+   "permanent_fraction": 1.0,
+   "permanent_water_fraction": 1.0,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Spain_716716_r3_c3": {
+   "tile_id": "Spain_716716_r3_c3",
+   "country": "Spain",
+   "parent_chip_id": "Spain_716716",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.0894,
+   "flood_only_fraction": 0.0662,
+   "permanent_fraction": 0.0244,
+   "permanent_water_fraction": 0.0233,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_7604243_r3_c2": {
+   "tile_id": "Spain_7604243_r3_c2",
+   "country": "Spain",
+   "parent_chip_id": "Spain_7604243",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5028,
+   "flood_only_fraction": 0.0507,
+   "permanent_fraction": 0.4521,
+   "permanent_water_fraction": 0.4521,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Spain_7604243_r3_c3": {
+   "tile_id": "Spain_7604243_r3_c3",
+   "country": "Spain",
+   "parent_chip_id": "Spain_7604243",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.7177,
+   "flood_only_fraction": 0.0167,
+   "permanent_fraction": 0.7039,
+   "permanent_water_fraction": 0.701,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_120804_r2_c3": {
+   "tile_id": "Sri-Lanka_120804_r2_c3",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_120804",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0413,
+   "flood_only_fraction": 0.0142,
+   "permanent_fraction": 0.028,
+   "permanent_water_fraction": 0.0271,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_163406_r1_c0": {
+   "tile_id": "Sri-Lanka_163406_r1_c0",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_163406",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1312,
+   "flood_only_fraction": 0.0648,
+   "permanent_fraction": 0.0665,
+   "permanent_water_fraction": 0.0665,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama",
+    "ctrl"
+   ]
+  },
+  "Sri-Lanka_233609_r3_c0": {
+   "tile_id": "Sri-Lanka_233609_r3_c0",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_233609",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0526,
+   "flood_only_fraction": 0.0137,
+   "permanent_fraction": 0.0421,
+   "permanent_water_fraction": 0.0389,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_236628_r2_c2": {
+   "tile_id": "Sri-Lanka_236628_r2_c2",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_236628",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0417,
+   "flood_only_fraction": 0.0165,
+   "permanent_fraction": 0.0253,
+   "permanent_water_fraction": 0.0251,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_236628_r3_c3": {
+   "tile_id": "Sri-Lanka_236628_r3_c3",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_236628",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0433,
+   "flood_only_fraction": 0.018,
+   "permanent_fraction": 0.0311,
+   "permanent_water_fraction": 0.0253,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_321316_r0_c0": {
+   "tile_id": "Sri-Lanka_321316_r0_c0",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_321316",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.3297,
+   "flood_only_fraction": 0.0068,
+   "permanent_fraction": 0.3265,
+   "permanent_water_fraction": 0.3229,
+   "nodata_fraction": 0.0007,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_321316_r1_c1": {
+   "tile_id": "Sri-Lanka_321316_r1_c1",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_321316",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 0.0782,
+   "flood_only_fraction": 0.0024,
+   "permanent_fraction": 0.077,
+   "permanent_water_fraction": 0.0758,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_321316_r1_c2": {
+   "tile_id": "Sri-Lanka_321316_r1_c2",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_321316",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 0.5787,
+   "flood_only_fraction": 0.0028,
+   "permanent_fraction": 0.5886,
+   "permanent_water_fraction": 0.5759,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_321316_r1_c3": {
+   "tile_id": "Sri-Lanka_321316_r1_c3",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_321316",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.4059,
+   "flood_only_fraction": 0.0556,
+   "permanent_fraction": 0.3544,
+   "permanent_water_fraction": 0.3503,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Sri-Lanka_377277_r2_c3": {
+   "tile_id": "Sri-Lanka_377277_r2_c3",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_377277",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0449,
+   "flood_only_fraction": 0.0159,
+   "permanent_fraction": 0.0311,
+   "permanent_water_fraction": 0.029,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_400518_r1_c3": {
+   "tile_id": "Sri-Lanka_400518_r1_c3",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_400518",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0416,
+   "flood_only_fraction": 0.0197,
+   "permanent_fraction": 0.0236,
+   "permanent_water_fraction": 0.0219,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_534068_r0_c2": {
+   "tile_id": "Sri-Lanka_534068_r0_c2",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_534068",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 1.0,
+   "flood_only_fraction": 0.0,
+   "permanent_fraction": 1.0,
+   "permanent_water_fraction": 1.0,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_534068_r0_c3": {
+   "tile_id": "Sri-Lanka_534068_r0_c3",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_534068",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 1.0,
+   "flood_only_fraction": 0.0,
+   "permanent_fraction": 1.0,
+   "permanent_water_fraction": 1.0,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_534068_r2_c1": {
+   "tile_id": "Sri-Lanka_534068_r2_c1",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_534068",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 1.0,
+   "flood_only_fraction": 0.0,
+   "permanent_fraction": 1.0,
+   "permanent_water_fraction": 1.0,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_551926_r0_c3": {
+   "tile_id": "Sri-Lanka_551926_r0_c3",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_551926",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1219,
+   "flood_only_fraction": 0.0726,
+   "permanent_fraction": 0.0524,
+   "permanent_water_fraction": 0.0493,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama",
+    "ctrl"
+   ]
+  },
+  "Sri-Lanka_55568_r2_c1": {
+   "tile_id": "Sri-Lanka_55568_r2_c1",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_55568",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.193,
+   "flood_only_fraction": 0.1136,
+   "permanent_fraction": 0.0806,
+   "permanent_water_fraction": 0.0794,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Sri-Lanka_612594_r0_c1": {
+   "tile_id": "Sri-Lanka_612594_r0_c1",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_612594",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.4871,
+   "flood_only_fraction": 0.0096,
+   "permanent_fraction": 0.4824,
+   "permanent_water_fraction": 0.4775,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_649970_r1_c2": {
+   "tile_id": "Sri-Lanka_649970_r1_c2",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_649970",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1527,
+   "flood_only_fraction": 0.0875,
+   "permanent_fraction": 0.1077,
+   "permanent_water_fraction": 0.0652,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Sri-Lanka_653336_r1_c0": {
+   "tile_id": "Sri-Lanka_653336_r1_c0",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_653336",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1797,
+   "flood_only_fraction": 0.0984,
+   "permanent_fraction": 0.1415,
+   "permanent_water_fraction": 0.0813,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Sri-Lanka_653336_r3_c0": {
+   "tile_id": "Sri-Lanka_653336_r3_c0",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_653336",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.1262,
+   "flood_only_fraction": 0.0168,
+   "permanent_fraction": 0.1355,
+   "permanent_water_fraction": 0.1094,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_713926_r0_c2": {
+   "tile_id": "Sri-Lanka_713926_r0_c2",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_713926",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.4283,
+   "flood_only_fraction": 0.0109,
+   "permanent_fraction": 0.4437,
+   "permanent_water_fraction": 0.4174,
+   "nodata_fraction": 0.0005,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_713926_r0_c3": {
+   "tile_id": "Sri-Lanka_713926_r0_c3",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_713926",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.8571,
+   "flood_only_fraction": 0.0059,
+   "permanent_fraction": 0.868,
+   "permanent_water_fraction": 0.8512,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_713926_r3_c0": {
+   "tile_id": "Sri-Lanka_713926_r3_c0",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_713926",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 1.0,
+   "flood_only_fraction": 0.0,
+   "permanent_fraction": 1.0,
+   "permanent_water_fraction": 1.0,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_845821_r1_c3": {
+   "tile_id": "Sri-Lanka_845821_r1_c3",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_845821",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 1.0,
+   "flood_only_fraction": 0.0,
+   "permanent_fraction": 1.0,
+   "permanent_water_fraction": 1.0,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_845821_r2_c0": {
+   "tile_id": "Sri-Lanka_845821_r2_c0",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_845821",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 0.9994,
+   "flood_only_fraction": 0.0,
+   "permanent_fraction": 1.0,
+   "permanent_water_fraction": 0.9994,
+   "nodata_fraction": 0.0132,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_845821_r2_c1": {
+   "tile_id": "Sri-Lanka_845821_r2_c1",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_845821",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 1.0,
+   "flood_only_fraction": 0.0,
+   "permanent_fraction": 1.0,
+   "permanent_water_fraction": 1.0,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_847275_r3_c2": {
+   "tile_id": "Sri-Lanka_847275_r3_c2",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_847275",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.4557,
+   "flood_only_fraction": 0.0573,
+   "permanent_fraction": 0.4165,
+   "permanent_water_fraction": 0.3984,
+   "nodata_fraction": 0.0158,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Sri-Lanka_847275_r3_c3": {
+   "tile_id": "Sri-Lanka_847275_r3_c3",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_847275",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 0.999,
+   "flood_only_fraction": 0.0004,
+   "permanent_fraction": 0.9996,
+   "permanent_water_fraction": 0.9986,
+   "nodata_fraction": 0.0788,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_916628_r3_c2": {
+   "tile_id": "Sri-Lanka_916628_r3_c2",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_916628",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.6215,
+   "flood_only_fraction": 0.0549,
+   "permanent_fraction": 0.5666,
+   "permanent_water_fraction": 0.5666,
+   "nodata_fraction": 0.0001,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Sri-Lanka_92824_r0_c0": {
+   "tile_id": "Sri-Lanka_92824_r0_c0",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_92824",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3565,
+   "flood_only_fraction": 0.1741,
+   "permanent_fraction": 0.1824,
+   "permanent_water_fraction": 0.1824,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "Sri-Lanka_956740_r0_c3": {
+   "tile_id": "Sri-Lanka_956740_r0_c3",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_956740",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 0.1473,
+   "flood_only_fraction": 0.0024,
+   "permanent_fraction": 0.1595,
+   "permanent_water_fraction": 0.1449,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Sri-Lanka_956740_r2_c1": {
+   "tile_id": "Sri-Lanka_956740_r2_c1",
+   "country": "Sri-Lanka",
+   "parent_chip_id": "Sri-Lanka_956740",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0642,
+   "flood_only_fraction": 0.0073,
+   "permanent_fraction": 0.0725,
+   "permanent_water_fraction": 0.0569,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "USA_11422_r1_c0": {
+   "tile_id": "USA_11422_r1_c0",
+   "country": "USA",
+   "parent_chip_id": "USA_11422",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.1218,
+   "flood_only_fraction": 0.0141,
+   "permanent_fraction": 0.1135,
+   "permanent_water_fraction": 0.1077,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "USA_11422_r1_c3": {
+   "tile_id": "USA_11422_r1_c3",
+   "country": "USA",
+   "parent_chip_id": "USA_11422",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2791,
+   "flood_only_fraction": 0.1306,
+   "permanent_fraction": 0.1503,
+   "permanent_water_fraction": 0.1485,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_11422_r2_c1": {
+   "tile_id": "USA_11422_r2_c1",
+   "country": "USA",
+   "parent_chip_id": "USA_11422",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0928,
+   "flood_only_fraction": 0.0184,
+   "permanent_fraction": 0.0763,
+   "permanent_water_fraction": 0.0745,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "USA_11422_r3_c0": {
+   "tile_id": "USA_11422_r3_c0",
+   "country": "USA",
+   "parent_chip_id": "USA_11422",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.03,
+   "flood_only_fraction": 0.0098,
+   "permanent_fraction": 0.0203,
+   "permanent_water_fraction": 0.0203,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "USA_170264_r1_c0": {
+   "tile_id": "USA_170264_r1_c0",
+   "country": "USA",
+   "parent_chip_id": "USA_170264",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5836,
+   "flood_only_fraction": 0.5627,
+   "permanent_fraction": 0.0236,
+   "permanent_water_fraction": 0.0208,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_198411_r2_c3": {
+   "tile_id": "USA_198411_r2_c3",
+   "country": "USA",
+   "parent_chip_id": "USA_198411",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.0937,
+   "flood_only_fraction": 0.0697,
+   "permanent_fraction": 0.024,
+   "permanent_water_fraction": 0.024,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_198411_r3_c3": {
+   "tile_id": "USA_198411_r3_c3",
+   "country": "USA",
+   "parent_chip_id": "USA_198411",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3682,
+   "flood_only_fraction": 0.0743,
+   "permanent_fraction": 0.2957,
+   "permanent_water_fraction": 0.2938,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_225017_r2_c2": {
+   "tile_id": "USA_225017_r2_c2",
+   "country": "USA",
+   "parent_chip_id": "USA_225017",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1663,
+   "flood_only_fraction": 0.0972,
+   "permanent_fraction": 0.0692,
+   "permanent_water_fraction": 0.0691,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_225017_r3_c3": {
+   "tile_id": "USA_225017_r3_c3",
+   "country": "USA",
+   "parent_chip_id": "USA_225017",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.1436,
+   "flood_only_fraction": 0.077,
+   "permanent_fraction": 0.0676,
+   "permanent_water_fraction": 0.0666,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_348639_r0_c3": {
+   "tile_id": "USA_348639_r0_c3",
+   "country": "USA",
+   "parent_chip_id": "USA_348639",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3567,
+   "flood_only_fraction": 0.2018,
+   "permanent_fraction": 0.1549,
+   "permanent_water_fraction": 0.1549,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_348639_r1_c2": {
+   "tile_id": "USA_348639_r1_c2",
+   "country": "USA",
+   "parent_chip_id": "USA_348639",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2899,
+   "flood_only_fraction": 0.1917,
+   "permanent_fraction": 0.0983,
+   "permanent_water_fraction": 0.0983,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_348639_r1_c3": {
+   "tile_id": "USA_348639_r1_c3",
+   "country": "USA",
+   "parent_chip_id": "USA_348639",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2258,
+   "flood_only_fraction": 0.1547,
+   "permanent_fraction": 0.071,
+   "permanent_water_fraction": 0.071,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_366607_r0_c1": {
+   "tile_id": "USA_366607_r0_c1",
+   "country": "USA",
+   "parent_chip_id": "USA_366607",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.4698,
+   "flood_only_fraction": 0.0172,
+   "permanent_fraction": 0.4534,
+   "permanent_water_fraction": 0.4527,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "USA_366607_r1_c2": {
+   "tile_id": "USA_366607_r1_c2",
+   "country": "USA",
+   "parent_chip_id": "USA_366607",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2479,
+   "flood_only_fraction": 0.0549,
+   "permanent_fraction": 0.1931,
+   "permanent_water_fraction": 0.193,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_366607_r2_c2": {
+   "tile_id": "USA_366607_r2_c2",
+   "country": "USA",
+   "parent_chip_id": "USA_366607",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.4302,
+   "flood_only_fraction": 0.0776,
+   "permanent_fraction": 0.3527,
+   "permanent_water_fraction": 0.3527,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_366607_r2_c3": {
+   "tile_id": "USA_366607_r2_c3",
+   "country": "USA",
+   "parent_chip_id": "USA_366607",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.061,
+   "flood_only_fraction": 0.0189,
+   "permanent_fraction": 0.0424,
+   "permanent_water_fraction": 0.0422,
+   "nodata_fraction": 0.0002,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "USA_438959_r3_c0": {
+   "tile_id": "USA_438959_r3_c0",
+   "country": "USA",
+   "parent_chip_id": "USA_438959",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0327,
+   "flood_only_fraction": 0.0124,
+   "permanent_fraction": 0.0209,
+   "permanent_water_fraction": 0.0203,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "USA_504150_r3_c2": {
+   "tile_id": "USA_504150_r3_c2",
+   "country": "USA",
+   "parent_chip_id": "USA_504150",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.036,
+   "flood_only_fraction": 0.0119,
+   "permanent_fraction": 0.0242,
+   "permanent_water_fraction": 0.0241,
+   "nodata_fraction": 0.0002,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "USA_67102_r1_c3": {
+   "tile_id": "USA_67102_r1_c3",
+   "country": "USA",
+   "parent_chip_id": "USA_67102",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0508,
+   "flood_only_fraction": 0.0179,
+   "permanent_fraction": 0.0339,
+   "permanent_water_fraction": 0.033,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "USA_770353_r1_c1": {
+   "tile_id": "USA_770353_r1_c1",
+   "country": "USA",
+   "parent_chip_id": "USA_770353",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3977,
+   "flood_only_fraction": 0.1541,
+   "permanent_fraction": 0.2439,
+   "permanent_water_fraction": 0.2436,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_770353_r2_c0": {
+   "tile_id": "USA_770353_r2_c0",
+   "country": "USA",
+   "parent_chip_id": "USA_770353",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2421,
+   "flood_only_fraction": 0.116,
+   "permanent_fraction": 0.1263,
+   "permanent_water_fraction": 0.1261,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_788696_r1_c1": {
+   "tile_id": "USA_788696_r1_c1",
+   "country": "USA",
+   "parent_chip_id": "USA_788696",
+   "subsets": [
+    "permanent_only",
+    "strict"
+   ],
+   "water_fraction": 0.9999,
+   "flood_only_fraction": 0.0045,
+   "permanent_fraction": 0.9954,
+   "permanent_water_fraction": 0.9954,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "USA_788696_r2_c0": {
+   "tile_id": "USA_788696_r2_c0",
+   "country": "USA",
+   "parent_chip_id": "USA_788696",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.4497,
+   "flood_only_fraction": 0.1181,
+   "permanent_fraction": 0.3517,
+   "permanent_water_fraction": 0.3316,
+   "nodata_fraction": 0.0005,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_788696_r2_c2": {
+   "tile_id": "USA_788696_r2_c2",
+   "country": "USA",
+   "parent_chip_id": "USA_788696",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.2078,
+   "flood_only_fraction": 0.0566,
+   "permanent_fraction": 0.1512,
+   "permanent_water_fraction": 0.1512,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_86502_r0_c3": {
+   "tile_id": "USA_86502_r0_c3",
+   "country": "USA",
+   "parent_chip_id": "USA_86502",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3224,
+   "flood_only_fraction": 0.222,
+   "permanent_fraction": 0.1005,
+   "permanent_water_fraction": 0.1004,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_86502_r1_c3": {
+   "tile_id": "USA_86502_r1_c3",
+   "country": "USA",
+   "parent_chip_id": "USA_86502",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.3988,
+   "flood_only_fraction": 0.3032,
+   "permanent_fraction": 0.0961,
+   "permanent_water_fraction": 0.0956,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_905409_r3_c1": {
+   "tile_id": "USA_905409_r3_c1",
+   "country": "USA",
+   "parent_chip_id": "USA_905409",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.1002,
+   "flood_only_fraction": 0.0159,
+   "permanent_fraction": 0.0843,
+   "permanent_water_fraction": 0.0843,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "USA_905409_r3_c3": {
+   "tile_id": "USA_905409_r3_c3",
+   "country": "USA",
+   "parent_chip_id": "USA_905409",
+   "subsets": [
+    "mixed"
+   ],
+   "water_fraction": 0.5305,
+   "flood_only_fraction": 0.066,
+   "permanent_fraction": 0.4649,
+   "permanent_water_fraction": 0.4645,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc",
+    "camo",
+    "lama"
+   ]
+  },
+  "USA_933610_r2_c2": {
+   "tile_id": "USA_933610_r2_c2",
+   "country": "USA",
+   "parent_chip_id": "USA_933610",
+   "subsets": [
+    "permanent_only"
+   ],
+   "water_fraction": 0.0479,
+   "flood_only_fraction": 0.0196,
+   "permanent_fraction": 0.0286,
+   "permanent_water_fraction": 0.0283,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig",
+    "mask",
+    "jrc"
+   ]
+  },
+  "Bolivia_23014_r0_c3": {
+   "tile_id": "Bolivia_23014_r0_c3",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_23014",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2867,
+   "images": [
+    "orig"
+   ]
+  },
+  "Bolivia_294583_r3_c3": {
+   "tile_id": "Bolivia_294583_r3_c3",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_294583",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2351,
+   "images": [
+    "orig"
+   ]
+  },
+  "Bolivia_312675_r2_c0": {
+   "tile_id": "Bolivia_312675_r2_c0",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_312675",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.3599,
+   "images": [
+    "orig"
+   ]
+  },
+  "Bolivia_60373_r3_c0": {
+   "tile_id": "Bolivia_60373_r3_c0",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_60373",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.3749,
+   "images": [
+    "orig"
+   ]
+  },
+  "Bolivia_76104_r0_c1": {
+   "tile_id": "Bolivia_76104_r0_c1",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_76104",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.3555,
+   "images": [
+    "orig"
+   ]
+  },
+  "Bolivia_76104_r0_c3": {
+   "tile_id": "Bolivia_76104_r0_c3",
+   "country": "Bolivia",
+   "parent_chip_id": "Bolivia_76104",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.3146,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_103272_r3_c3": {
+   "tile_id": "Ghana_103272_r3_c3",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_103272",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_1078550_r2_c0": {
+   "tile_id": "Ghana_1078550_r2_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_1078550",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_1078550_r3_c0": {
+   "tile_id": "Ghana_1078550_r3_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_1078550",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_11745_r1_c3": {
+   "tile_id": "Ghana_11745_r1_c3",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_11745",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_124834_r1_c2": {
+   "tile_id": "Ghana_124834_r1_c2",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_124834",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_124834_r2_c1": {
+   "tile_id": "Ghana_124834_r2_c1",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_124834",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_128663_r2_c1": {
+   "tile_id": "Ghana_128663_r2_c1",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_128663",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0449,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_141271_r1_c2": {
+   "tile_id": "Ghana_141271_r1_c2",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_141271",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_142312_r1_c2": {
+   "tile_id": "Ghana_142312_r1_c2",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_142312",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_146222_r2_c0": {
+   "tile_id": "Ghana_146222_r2_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_146222",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2935,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_147015_r2_c2": {
+   "tile_id": "Ghana_147015_r2_c2",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_147015",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_156478_r1_c3": {
+   "tile_id": "Ghana_156478_r1_c3",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_156478",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_156478_r3_c0": {
+   "tile_id": "Ghana_156478_r3_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_156478",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_187318_r1_c0": {
+   "tile_id": "Ghana_187318_r1_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_187318",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_24858_r2_c0": {
+   "tile_id": "Ghana_24858_r2_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_24858",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_264787_r1_c2": {
+   "tile_id": "Ghana_264787_r1_c2",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_264787",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.4865,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_308249_r1_c1": {
+   "tile_id": "Ghana_308249_r1_c1",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_308249",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_313799_r3_c2": {
+   "tile_id": "Ghana_313799_r3_c2",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_313799",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_359826_r1_c0": {
+   "tile_id": "Ghana_359826_r1_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_359826",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_495107_r1_c0": {
+   "tile_id": "Ghana_495107_r1_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_495107",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_49890_r0_c1": {
+   "tile_id": "Ghana_49890_r0_c1",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_49890",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_49890_r1_c1": {
+   "tile_id": "Ghana_49890_r1_c1",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_49890",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_49890_r3_c3": {
+   "tile_id": "Ghana_49890_r3_c3",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_49890",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_61925_r0_c0": {
+   "tile_id": "Ghana_61925_r0_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_61925",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_61925_r3_c1": {
+   "tile_id": "Ghana_61925_r3_c1",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_61925",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_61925_r3_c3": {
+   "tile_id": "Ghana_61925_r3_c3",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_61925",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_7496_r3_c0": {
+   "tile_id": "Ghana_7496_r3_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_7496",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_8090_r1_c1": {
+   "tile_id": "Ghana_8090_r1_c1",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_8090",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2007,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_8090_r3_c0": {
+   "tile_id": "Ghana_8090_r3_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_8090",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0624,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_887131_r0_c0": {
+   "tile_id": "Ghana_887131_r0_c0",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_887131",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_895194_r3_c3": {
+   "tile_id": "Ghana_895194_r3_c3",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_895194",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_953791_r0_c1": {
+   "tile_id": "Ghana_953791_r0_c1",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_953791",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_97059_r0_c3": {
+   "tile_id": "Ghana_97059_r0_c3",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_97059",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2616,
+   "images": [
+    "orig"
+   ]
+  },
+  "Ghana_97516_r2_c3": {
+   "tile_id": "Ghana_97516_r2_c3",
+   "country": "Ghana",
+   "parent_chip_id": "Ghana_97516",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0535,
+   "images": [
+    "orig"
+   ]
+  },
+  "India_1072277_r1_c1": {
+   "tile_id": "India_1072277_r1_c1",
+   "country": "India",
+   "parent_chip_id": "India_1072277",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "India_164336_r1_c2": {
+   "tile_id": "India_164336_r1_c2",
+   "country": "India",
+   "parent_chip_id": "India_164336",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "India_373039_r3_c2": {
+   "tile_id": "India_373039_r3_c2",
+   "country": "India",
+   "parent_chip_id": "India_373039",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2184,
+   "images": [
+    "orig"
+   ]
+  },
+  "India_44475_r0_c3": {
+   "tile_id": "India_44475_r0_c3",
+   "country": "India",
+   "parent_chip_id": "India_44475",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "India_44475_r1_c2": {
+   "tile_id": "India_44475_r1_c2",
+   "country": "India",
+   "parent_chip_id": "India_44475",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "India_624341_r0_c2": {
+   "tile_id": "India_624341_r0_c2",
+   "country": "India",
+   "parent_chip_id": "India_624341",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "India_707886_r3_c0": {
+   "tile_id": "India_707886_r3_c0",
+   "country": "India",
+   "parent_chip_id": "India_707886",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "India_707886_r3_c1": {
+   "tile_id": "India_707886_r3_c1",
+   "country": "India",
+   "parent_chip_id": "India_707886",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "India_707886_r3_c2": {
+   "tile_id": "India_707886_r3_c2",
+   "country": "India",
+   "parent_chip_id": "India_707886",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0004,
+   "images": [
+    "orig"
+   ]
+  },
+  "India_764946_r2_c3": {
+   "tile_id": "India_764946_r2_c3",
+   "country": "India",
+   "parent_chip_id": "India_764946",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0616,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_119477_r2_c2": {
+   "tile_id": "Mekong_119477_r2_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_119477",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_1282475_r0_c3": {
+   "tile_id": "Mekong_1282475_r0_c3",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_1282475",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_1282475_r1_c3": {
+   "tile_id": "Mekong_1282475_r1_c3",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_1282475",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_16233_r1_c3": {
+   "tile_id": "Mekong_16233_r1_c3",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_16233",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_16233_r3_c2": {
+   "tile_id": "Mekong_16233_r3_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_16233",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_16233_r3_c3": {
+   "tile_id": "Mekong_16233_r3_c3",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_16233",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0001,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_213094_r1_c1": {
+   "tile_id": "Mekong_213094_r1_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_213094",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2184,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_213094_r1_c2": {
+   "tile_id": "Mekong_213094_r1_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_213094",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.002,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_254910_r3_c2": {
+   "tile_id": "Mekong_254910_r3_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_254910",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2817,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_269835_r0_c0": {
+   "tile_id": "Mekong_269835_r0_c0",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_269835",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2731,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_293769_r2_c2": {
+   "tile_id": "Mekong_293769_r2_c2",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_293769",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.1246,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_333434_r2_c0": {
+   "tile_id": "Mekong_333434_r2_c0",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_333434",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.4264,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_424793_r0_c1": {
+   "tile_id": "Mekong_424793_r0_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_424793",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_424793_r1_c0": {
+   "tile_id": "Mekong_424793_r1_c0",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_424793",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0175,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_45934_r0_c0": {
+   "tile_id": "Mekong_45934_r0_c0",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_45934",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_846007_r0_c1": {
+   "tile_id": "Mekong_846007_r0_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_846007",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.4084,
+   "images": [
+    "orig"
+   ]
+  },
+  "Mekong_846007_r1_c1": {
+   "tile_id": "Mekong_846007_r1_c1",
+   "country": "Mekong",
+   "parent_chip_id": "Mekong_846007",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.4783,
+   "images": [
+    "orig"
+   ]
+  },
+  "Nigeria_225131_r3_c2": {
+   "tile_id": "Nigeria_225131_r3_c2",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_225131",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0062,
+   "images": [
+    "orig"
+   ]
+  },
+  "Nigeria_225131_r3_c3": {
+   "tile_id": "Nigeria_225131_r3_c3",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_225131",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Nigeria_439488_r1_c0": {
+   "tile_id": "Nigeria_439488_r1_c0",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_439488",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0001,
+   "images": [
+    "orig"
+   ]
+  },
+  "Nigeria_707067_r1_c1": {
+   "tile_id": "Nigeria_707067_r1_c1",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_707067",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Nigeria_812045_r2_c0": {
+   "tile_id": "Nigeria_812045_r2_c0",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_812045",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Nigeria_820924_r3_c3": {
+   "tile_id": "Nigeria_820924_r3_c3",
+   "country": "Nigeria",
+   "parent_chip_id": "Nigeria_820924",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_1027214_r2_c1": {
+   "tile_id": "Pakistan_1027214_r2_c1",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_1027214",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2287,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_132143_r3_c0": {
+   "tile_id": "Pakistan_132143_r3_c0",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_132143",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_167553_r1_c2": {
+   "tile_id": "Pakistan_167553_r1_c2",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_167553",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0299,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_210595_r1_c3": {
+   "tile_id": "Pakistan_210595_r1_c3",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_210595",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_211386_r1_c0": {
+   "tile_id": "Pakistan_211386_r1_c0",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_211386",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_246718_r0_c2": {
+   "tile_id": "Pakistan_246718_r0_c2",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_246718",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0924,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_401863_r3_c3": {
+   "tile_id": "Pakistan_401863_r3_c3",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_401863",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_548910_r3_c0": {
+   "tile_id": "Pakistan_548910_r3_c0",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_548910",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_65724_r0_c2": {
+   "tile_id": "Pakistan_65724_r0_c2",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_65724",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_65724_r0_c3": {
+   "tile_id": "Pakistan_65724_r0_c3",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_65724",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_694942_r0_c0": {
+   "tile_id": "Pakistan_694942_r0_c0",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_694942",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0851,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_694942_r0_c1": {
+   "tile_id": "Pakistan_694942_r0_c1",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_694942",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0328,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_70625_r0_c3": {
+   "tile_id": "Pakistan_70625_r0_c3",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_70625",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_70625_r1_c2": {
+   "tile_id": "Pakistan_70625_r1_c2",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_70625",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_740461_r1_c0": {
+   "tile_id": "Pakistan_740461_r1_c0",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_740461",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_740461_r1_c1": {
+   "tile_id": "Pakistan_740461_r1_c1",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_740461",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_760290_r2_c0": {
+   "tile_id": "Pakistan_760290_r2_c0",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_760290",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_909806_r1_c2": {
+   "tile_id": "Pakistan_909806_r1_c2",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_909806",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.4459,
+   "images": [
+    "orig"
+   ]
+  },
+  "Pakistan_9684_r3_c2": {
+   "tile_id": "Pakistan_9684_r3_c2",
+   "country": "Pakistan",
+   "parent_chip_id": "Pakistan_9684",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.3323,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_1019808_r2_c0": {
+   "tile_id": "Paraguay_1019808_r2_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_1019808",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_11869_r0_c0": {
+   "tile_id": "Paraguay_11869_r0_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_11869",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_11869_r2_c2": {
+   "tile_id": "Paraguay_11869_r2_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_11869",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_148318_r1_c1": {
+   "tile_id": "Paraguay_148318_r1_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_148318",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.1735,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_148318_r2_c0": {
+   "tile_id": "Paraguay_148318_r2_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_148318",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_149830_r1_c2": {
+   "tile_id": "Paraguay_149830_r1_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_149830",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_179624_r2_c0": {
+   "tile_id": "Paraguay_179624_r2_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_179624",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_179624_r3_c1": {
+   "tile_id": "Paraguay_179624_r3_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_179624",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_191503_r0_c1": {
+   "tile_id": "Paraguay_191503_r0_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_191503",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_191503_r3_c3": {
+   "tile_id": "Paraguay_191503_r3_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_191503",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_205585_r3_c2": {
+   "tile_id": "Paraguay_205585_r3_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_205585",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_212687_r2_c3": {
+   "tile_id": "Paraguay_212687_r2_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_212687",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_215904_r0_c3": {
+   "tile_id": "Paraguay_215904_r0_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_215904",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_215904_r3_c1": {
+   "tile_id": "Paraguay_215904_r3_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_215904",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0002,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_252217_r0_c0": {
+   "tile_id": "Paraguay_252217_r0_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_252217",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0059,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_252217_r1_c0": {
+   "tile_id": "Paraguay_252217_r1_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_252217",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2873,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_271769_r0_c0": {
+   "tile_id": "Paraguay_271769_r0_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_271769",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_271769_r0_c3": {
+   "tile_id": "Paraguay_271769_r0_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_271769",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_280900_r0_c3": {
+   "tile_id": "Paraguay_280900_r0_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_280900",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_280900_r3_c0": {
+   "tile_id": "Paraguay_280900_r3_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_280900",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_36146_r0_c3": {
+   "tile_id": "Paraguay_36146_r0_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_36146",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_36146_r2_c2": {
+   "tile_id": "Paraguay_36146_r2_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_36146",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_36146_r3_c0": {
+   "tile_id": "Paraguay_36146_r3_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_36146",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_403081_r3_c0": {
+   "tile_id": "Paraguay_403081_r3_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_403081",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_40936_r0_c3": {
+   "tile_id": "Paraguay_40936_r0_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_40936",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_40936_r1_c1": {
+   "tile_id": "Paraguay_40936_r1_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_40936",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0001,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_40936_r1_c2": {
+   "tile_id": "Paraguay_40936_r1_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_40936",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0269,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_470303_r0_c2": {
+   "tile_id": "Paraguay_470303_r0_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_470303",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_511199_r0_c0": {
+   "tile_id": "Paraguay_511199_r0_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_511199",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_511199_r2_c2": {
+   "tile_id": "Paraguay_511199_r2_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_511199",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_54421_r1_c0": {
+   "tile_id": "Paraguay_54421_r1_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_54421",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_59731_r1_c2": {
+   "tile_id": "Paraguay_59731_r1_c2",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_59731",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_648632_r0_c0": {
+   "tile_id": "Paraguay_648632_r0_c0",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_648632",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_7894_r3_c1": {
+   "tile_id": "Paraguay_7894_r3_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_7894",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_795075_r2_c1": {
+   "tile_id": "Paraguay_795075_r2_c1",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_795075",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Paraguay_80102_r1_c3": {
+   "tile_id": "Paraguay_80102_r1_c3",
+   "country": "Paraguay",
+   "parent_chip_id": "Paraguay_80102",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_166342_r0_c0": {
+   "tile_id": "Somalia_166342_r0_c0",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_166342",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.1307,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_166342_r1_c1": {
+   "tile_id": "Somalia_166342_r1_c1",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_166342",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.105,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_167787_r2_c3": {
+   "tile_id": "Somalia_167787_r2_c3",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_167787",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0354,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_195014_r2_c3": {
+   "tile_id": "Somalia_195014_r2_c3",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_195014",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0047,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_256539_r0_c3": {
+   "tile_id": "Somalia_256539_r0_c3",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_256539",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.1629,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_256539_r1_c1": {
+   "tile_id": "Somalia_256539_r1_c1",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_256539",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2654,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_322855_r0_c2": {
+   "tile_id": "Somalia_322855_r0_c2",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_322855",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.1135,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_322855_r1_c3": {
+   "tile_id": "Somalia_322855_r1_c3",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_322855",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_60129_r3_c0": {
+   "tile_id": "Somalia_60129_r3_c0",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_60129",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2581,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_61368_r2_c3": {
+   "tile_id": "Somalia_61368_r2_c3",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_61368",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0173,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_61368_r3_c3": {
+   "tile_id": "Somalia_61368_r3_c3",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_61368",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.3908,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_626316_r2_c2": {
+   "tile_id": "Somalia_626316_r2_c2",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_626316",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0544,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_649376_r2_c2": {
+   "tile_id": "Somalia_649376_r2_c2",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_649376",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.1213,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_685158_r0_c0": {
+   "tile_id": "Somalia_685158_r0_c0",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_685158",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.3942,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_685158_r0_c3": {
+   "tile_id": "Somalia_685158_r0_c3",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_685158",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.1347,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_7931_r0_c3": {
+   "tile_id": "Somalia_7931_r0_c3",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_7931",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.3354,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_7931_r1_c1": {
+   "tile_id": "Somalia_7931_r1_c1",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_7931",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0886,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_7931_r3_c0": {
+   "tile_id": "Somalia_7931_r3_c0",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_7931",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0094,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_93023_r0_c2": {
+   "tile_id": "Somalia_93023_r0_c2",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_93023",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.4813,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_93023_r2_c3": {
+   "tile_id": "Somalia_93023_r2_c3",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_93023",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.4331,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_93023_r3_c3": {
+   "tile_id": "Somalia_93023_r3_c3",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_93023",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2599,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_94102_r0_c2": {
+   "tile_id": "Somalia_94102_r0_c2",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_94102",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2384,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_94102_r1_c0": {
+   "tile_id": "Somalia_94102_r1_c0",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_94102",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Somalia_989553_r0_c0": {
+   "tile_id": "Somalia_989553_r0_c0",
+   "country": "Somalia",
+   "parent_chip_id": "Somalia_989553",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2372,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_1199913_r2_c0": {
+   "tile_id": "Spain_1199913_r2_c0",
+   "country": "Spain",
+   "parent_chip_id": "Spain_1199913",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_1199913_r2_c3": {
+   "tile_id": "Spain_1199913_r2_c3",
+   "country": "Spain",
+   "parent_chip_id": "Spain_1199913",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_1199913_r3_c1": {
+   "tile_id": "Spain_1199913_r3_c1",
+   "country": "Spain",
+   "parent_chip_id": "Spain_1199913",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_2472849_r1_c1": {
+   "tile_id": "Spain_2472849_r1_c1",
+   "country": "Spain",
+   "parent_chip_id": "Spain_2472849",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_2472849_r1_c3": {
+   "tile_id": "Spain_2472849_r1_c3",
+   "country": "Spain",
+   "parent_chip_id": "Spain_2472849",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0007,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_2523247_r2_c1": {
+   "tile_id": "Spain_2523247_r2_c1",
+   "country": "Spain",
+   "parent_chip_id": "Spain_2523247",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_2938657_r1_c1": {
+   "tile_id": "Spain_2938657_r1_c1",
+   "country": "Spain",
+   "parent_chip_id": "Spain_2938657",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_5678382_r2_c0": {
+   "tile_id": "Spain_5678382_r2_c0",
+   "country": "Spain",
+   "parent_chip_id": "Spain_5678382",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_5816638_r0_c1": {
+   "tile_id": "Spain_5816638_r0_c1",
+   "country": "Spain",
+   "parent_chip_id": "Spain_5816638",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0005,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_5816638_r1_c0": {
+   "tile_id": "Spain_5816638_r1_c0",
+   "country": "Spain",
+   "parent_chip_id": "Spain_5816638",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_6860600_r2_c2": {
+   "tile_id": "Spain_6860600_r2_c2",
+   "country": "Spain",
+   "parent_chip_id": "Spain_6860600",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0002,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_716716_r0_c1": {
+   "tile_id": "Spain_716716_r0_c1",
+   "country": "Spain",
+   "parent_chip_id": "Spain_716716",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0001,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_716716_r2_c0": {
+   "tile_id": "Spain_716716_r2_c0",
+   "country": "Spain",
+   "parent_chip_id": "Spain_716716",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_7604243_r0_c0": {
+   "tile_id": "Spain_7604243_r0_c0",
+   "country": "Spain",
+   "parent_chip_id": "Spain_7604243",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.002,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_7856615_r3_c2": {
+   "tile_id": "Spain_7856615_r3_c2",
+   "country": "Spain",
+   "parent_chip_id": "Spain_7856615",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0002,
+   "images": [
+    "orig"
+   ]
+  },
+  "Spain_8565131_r0_c3": {
+   "tile_id": "Spain_8565131_r0_c3",
+   "country": "Spain",
+   "parent_chip_id": "Spain_8565131",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0002,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_135713_r3_c2": {
+   "tile_id": "Sri-Lanka_135713_r3_c2",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_135713",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.08,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_163406_r0_c1": {
+   "tile_id": "Sri-Lanka_163406_r0_c1",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_163406",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_178753_r0_c0": {
+   "tile_id": "Sri-Lanka_178753_r0_c0",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_178753",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2027,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_233609_r0_c0": {
+   "tile_id": "Sri-Lanka_233609_r0_c0",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_233609",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_233609_r0_c1": {
+   "tile_id": "Sri-Lanka_233609_r0_c1",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_233609",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2252,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_31559_r2_c0": {
+   "tile_id": "Sri-Lanka_31559_r2_c0",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_31559",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_31559_r3_c3": {
+   "tile_id": "Sri-Lanka_31559_r3_c3",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_31559",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.2099,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_400518_r2_c1": {
+   "tile_id": "Sri-Lanka_400518_r2_c1",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_400518",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_400518_r3_c2": {
+   "tile_id": "Sri-Lanka_400518_r3_c2",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_400518",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_450918_r1_c3": {
+   "tile_id": "Sri-Lanka_450918_r1_c3",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_450918",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.4456,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_52223_r0_c0": {
+   "tile_id": "Sri-Lanka_52223_r0_c0",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_52223",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_52223_r1_c0": {
+   "tile_id": "Sri-Lanka_52223_r1_c0",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_52223",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_52223_r2_c3": {
+   "tile_id": "Sri-Lanka_52223_r2_c3",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_52223",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_551926_r2_c1": {
+   "tile_id": "Sri-Lanka_551926_r2_c1",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_551926",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_55568_r0_c3": {
+   "tile_id": "Sri-Lanka_55568_r0_c3",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_55568",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_55568_r2_c2": {
+   "tile_id": "Sri-Lanka_55568_r2_c2",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_55568",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.1378,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_883641_r1_c1": {
+   "tile_id": "Sri-Lanka_883641_r1_c1",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_883641",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_883641_r3_c1": {
+   "tile_id": "Sri-Lanka_883641_r3_c1",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_883641",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "Sri-Lanka_956740_r1_c2": {
+   "tile_id": "Sri-Lanka_956740_r1_c2",
+   "country": "Sri Lanka",
+   "parent_chip_id": "Sri-Lanka_956740",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_11422_r3_c1": {
+   "tile_id": "USA_11422_r3_c1",
+   "country": "the United States",
+   "parent_chip_id": "USA_11422",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_114964_r0_c2": {
+   "tile_id": "USA_114964_r0_c2",
+   "country": "the United States",
+   "parent_chip_id": "USA_114964",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_179917_r1_c0": {
+   "tile_id": "USA_179917_r1_c0",
+   "country": "the United States",
+   "parent_chip_id": "USA_179917",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_224165_r2_c2": {
+   "tile_id": "USA_224165_r2_c2",
+   "country": "the United States",
+   "parent_chip_id": "USA_224165",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0002,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_224165_r3_c3": {
+   "tile_id": "USA_224165_r3_c3",
+   "country": "the United States",
+   "parent_chip_id": "USA_224165",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_232060_r0_c0": {
+   "tile_id": "USA_232060_r0_c0",
+   "country": "the United States",
+   "parent_chip_id": "USA_232060",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_251323_r2_c1": {
+   "tile_id": "USA_251323_r2_c1",
+   "country": "the United States",
+   "parent_chip_id": "USA_251323",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0001,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_251323_r2_c2": {
+   "tile_id": "USA_251323_r2_c2",
+   "country": "the United States",
+   "parent_chip_id": "USA_251323",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0001,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_438959_r1_c3": {
+   "tile_id": "USA_438959_r1_c3",
+   "country": "the United States",
+   "parent_chip_id": "USA_438959",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0048,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_504150_r0_c1": {
+   "tile_id": "USA_504150_r0_c1",
+   "country": "the United States",
+   "parent_chip_id": "USA_504150",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0001,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_646878_r2_c2": {
+   "tile_id": "USA_646878_r2_c2",
+   "country": "the United States",
+   "parent_chip_id": "USA_646878",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_652955_r2_c2": {
+   "tile_id": "USA_652955_r2_c2",
+   "country": "the United States",
+   "parent_chip_id": "USA_652955",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  },
+  "USA_66026_r1_c2": {
+   "tile_id": "USA_66026_r1_c2",
+   "country": "the United States",
+   "parent_chip_id": "USA_66026",
+   "subsets": [
+    "c3_dry"
+   ],
+   "water_fraction": 0.0,
+   "flood_only_fraction": null,
+   "permanent_fraction": null,
+   "permanent_water_fraction": null,
+   "nodata_fraction": 0.0,
+   "images": [
+    "orig"
+   ]
+  }
+ }
+}
