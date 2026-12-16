@@ -51,7 +51,7 @@ without the re-scored metrics. Run step 2 locally and push the updated metrics.
 The C3 tab shows only the experiment setup until `build_demo.py` accepts the C3 outputs. They are
 accepted only if all of these hold (see `check_c3_validity` in `scripts/build_demo.py`):
 
-- `results/c3/qwen_run_info.json` and `results/c3/llava_run_info.json` exist, name a GPU and match the
+- `results/c3/qwen_run_info.json` and `results/c3/llava_run_info.json` exist, record the run date (`date_utc`) and match the
   `model_id` in the jsonl (`notebooks/run_c3.ipynb` writes them);
 - each model has more than 50 distinct free-text answers (free / lead / hint);
 - the two models' answers are not identical.

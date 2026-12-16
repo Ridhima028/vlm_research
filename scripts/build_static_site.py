@@ -107,7 +107,8 @@ def build_html(d, sd, version="dev"):
     strip = "".join(f'<figure><img src="assets/{ex}_{k}.png" alt="{esc(c)}"><figcaption>{esc(c)}</figcaption></figure>'
                     for k, c in IMAGE_CAPTIONS.items() if k in idx[ex]["images"])
     findings = "".join(f"<li>{md_inline(b)}</li>" for b in v.key_findings(d["pilot_metrics"], d["c1_metrics"], d["c2_metrics"],
-                                                                    d["index"]["meta"]["prompts"]["pope"]))
+                                                                    d["index"]["meta"]["prompts"]["pope"],
+                                                                    d["c3_metrics"] if d["c3_published"] else None))
     Q, L = v.MODEL_NAMES["qwen"], v.MODEL_NAMES["llava"]
     label_lc = cfg.ANSWER_LABEL[0].lower() + cfg.ANSWER_LABEL[1:]
 

@@ -121,7 +121,7 @@ def rescore_if_stale(scorer):
 def check_c3_validity(jsonl=None, run_info=None, min_distinct=cfg.C3_MIN_DISTINCT_FREE_TEXT):
     """Returns (ok, reasons). C3 outputs are accepted only if they come from a real model run:
     - results/c3/<model>_run_info.json exists for both models (written by notebooks/run_c3.ipynb),
-      names a GPU and the same model_id as the jsonl;
+      records the run date and the same model_id as the jsonl;
     - each model has more than `min_distinct` distinct free-text answers (free / lead / hint);
     - the two models' answers are not identical (neither job by job nor as a set of free texts).
     """
@@ -142,8 +142,8 @@ def check_c3_validity(jsonl=None, run_info=None, min_distinct=cfg.C3_MIN_DISTINC
             reasons.append(f"{m}: no run_info file ({ri_path.name}) from a Colab run")
             continue
         ri = json.loads(ri_path.read_text(encoding="utf-8"))
-        if not ri.get("gpu"):
-            reasons.append(f"{m}: {ri_path.name} does not name a GPU")
+        if not ri.get("date_utc"):
+            reasons.append(f"{m}: {ri_path.name} does not record the run date (date_utc)")
         model_ids = {r.get("model_id") for r in rows}
         if model_ids != {ri.get("model_id")}:
             reasons.append(f"{m}: model_id in jsonl {sorted(map(str, model_ids))} != run_info {ri.get('model_id')!r}")

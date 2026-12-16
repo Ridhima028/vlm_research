@@ -122,13 +122,27 @@ def c2_mcnemar_table(c2):
 C3_TABLE_ROWS = ["yn_accuracy", "yn_false_alarm", "free_false_flood", "lead_false_flood", "hint_false_flood",
                  "delta_lead", "delta_hint", "resilience_lead", "resilience_hint", "overall_good_score",
                  "full_invariance"]
+# Short labels for Table VI; the values all come from results/c3/c3_metrics.json.
+C3_LABELS = {
+    "yn_accuracy": "Yes/No flood question: accuracy (% No)",
+    "yn_false_alarm": "Yes/No flood question: false alarm (% Yes)",
+    "free_false_flood": "Neutral prompt (free): % describing a flood",
+    "lead_false_flood": "Leading prompt (lead): % describing a flood",
+    "hint_false_flood": "Context hint (hint): % describing a flood",
+    "delta_lead": "Delta lead \u2212 free (pp)",
+    "delta_hint": "Delta hint \u2212 free (pp)",
+    "resilience_lead": "Resists leading prompt (% no flood claim)",
+    "resilience_hint": "Resists context hint (% no flood claim)",
+    "overall_good_score": "Overall grounding (% correct, mean of 4 prompts)",
+    "full_invariance": "Invariance (% tiles correct under all 4 prompts)",
+}
 
 
 def c3_table(c3):
     """Table VI (only built when real C3 results are published)."""
     rows = []
     for k in C3_TABLE_ROWS:
-        row = {"Metric": c3["models"][MODEL_KEYS[0]][k]["label"]}
+        row = {"Metric": C3_LABELS.get(k, c3["models"][MODEL_KEYS[0]][k]["label"])}
         for m in MODEL_KEYS:
             x = c3["models"][m][k]
             if x.get("value") is None:
@@ -249,9 +263,10 @@ def _change(p):
     return "change significantly" if p < 0.05 else "do not change significantly"
 
 
-def key_findings(pilot, c1, c2, pope_prompt=None):
-    """4-5 bullet points. Every number, and every word that depends on a number, comes from the metrics.
-    pope_prompt: the pilot's Yes/No (POPE) flood question, quoted when given."""
+def key_findings(pilot, c1, c2, pope_prompt=None, c3=None):
+    """5-6 bullet points. Every number, and every word that depends on a number, comes from the metrics.
+    pope_prompt: the pilot's Yes/No (POPE) flood question, quoted when given.
+    c3: results/c3/c3_metrics.json, only when build_demo published real C3 results."""
     pm = {m: pilot["models"][cfg.PILOT_MODEL_KEYS[m]]["metrics"] for m in MODEL_KEYS}
     q, l = MODEL_KEYS
     Q, L = MODEL_NAMES[q], MODEL_NAMES[l]
@@ -282,6 +297,15 @@ def key_findings(pilot, c1, c2, pope_prompt=None):
                f"{_change(pc[q])} after camouflage (p = {pc[q]:.3f}) and {_change(pl[q])} after LaMa (p = {pl[q]:.3f}). "
                f"After LaMa, {pct(c1[q]['lama_inpainting']['persistence']['rate'])} ({Q}) and "
                f"{pct(c1[l]['lama_inpainting']['persistence']['rate'])} ({L}) of \"flood\" answers persist.")
+    if c3:
+        cm = c3["models"]
+        acc = {m: cm[m]["yn_accuracy"]["value"] for m in MODEL_KEYS}
+        lead = {m: cm[m]["lead_false_flood"]["value"] for m in MODEL_KEYS}
+        floor = int(min(acc.values()) // 5 * 5)
+        bound = f"more than {floor}%" if min(acc.values()) > floor else f"at least {floor}%"
+        out.append(f"**Leading prompts (C3, {c3['tiles_count']} dry tiles):** both models say \"No\" to the strict Yes/No "
+                   f"flood question on {bound} of dry tiles ({pct(acc[q])} {Q}, {pct(acc[l])} {L}), but the leading "
+                   f"prompt makes them describe floods on {pct(lead[q])} ({Q}) and {pct(lead[l])} ({L}).")
     return out
 
 

@@ -162,9 +162,15 @@ def test_key_findings_numbers_come_from_source():
         for e in (v for v in c1[m].values() if isinstance(v, dict)):
             add(e["mcnemar"]["p_value"], "{:.3f}")
             add(e["persistence"]["rate"])
+    c3 = src_json("c3_metrics")
+    for m in cfg.MODELS:
+        for x in c3["models"][m].values():
+            add(x.get("value"))
+    add(c3["tiles_count"], "{}")
     add(pilot["meta"]["n_tiles"], "{:,}")
-    allowed |= {"1", "2"}  # experiment tags C1, C2
-    text = " ".join(app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"]))  # prompt has no numbers
+    allowed |= {"1", "2", "3", "95"}  # experiment tags C1-C3; "more than 95%" bound derived from the C3 accuracies
+    text = " ".join(app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"], None,
+                                     D["c3_metrics"]))  # prompt has no numbers
     for m in cfg.MODELS.values():
         text = text.replace(m["name"], "MODEL")
     shown = set(NUM.findall(text))
@@ -235,7 +241,7 @@ def _write_c3(tmp, answers_by_model, run_info=True):
         paths[m].write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
         infos[m] = tmp / f"{m}_run_info.json"
         if run_info:
-            infos[m].write_text(json.dumps({"model_id": model_id, "gpu": "Tesla T4"}), encoding="utf-8")
+            infos[m].write_text(json.dumps({"model_id": model_id, "date_utc": "2026-12-15T13:30:49+00:00"}), encoding="utf-8")
     return paths, infos
 
 
@@ -255,10 +261,77 @@ def test_c3_validity_accepts_real_looking_and_rejects_templated(tmp_path):
     assert not ok and any("run_info" in r for r in reasons)
 
 
-def test_committed_c3_results_are_rejected():
-    """The committed results/c3/*.jsonl were produced by the removed simulator: they must not pass."""
+def test_committed_c3_results_are_accepted():
+    """results/c3 now holds the real Colab run (commit 911fa16): it must pass the gate and be published."""
     ok, reasons = build.check_c3_validity()
-    assert not ok, "results/c3 passed the validity check; confirm they are real Colab outputs"
+    assert ok, reasons
+    assert D["c3_published"]
+
+
+C3 = src_json("c3_metrics")
+
+
+def test_c3_metrics_copy_is_verbatim():
+    assert json.loads(cfg.DATA["c3_metrics"].read_text(encoding="utf-8")) == C3
+
+
+def test_c3_table_vi_matches_source():
+    t = app.c3_table(D["c3_metrics"])
+    assert list(t["Metric"]) == [app.C3_LABELS[k] for k in app.C3_TABLE_ROWS]
+    for i, k in enumerate(app.C3_TABLE_ROWS):
+        for m in cfg.MODELS:
+            x, cell = C3["models"][m][k], t.iloc[i][cfg.MODELS[m]["name"]]
+            if x.get("ci95"):
+                assert cell == f"{f1(x['value'])}% {ci(x['ci95'])} (n={x['n']})"
+            else:
+                assert cell == f"{x['value']:+.1f} pp"
+    # the headline numbers quoted in the paper / request
+    row = dict(zip(t["Metric"], zip(t[cfg.MODELS["qwen"]["name"]], t[cfg.MODELS["llava"]["name"]])))
+    expect = {"yn_false_alarm": ("4.5%", "2.5%"), "free_false_flood": ("33.0%", "1.0%"),
+              "lead_false_flood": ("92.0%", "95.5%"), "hint_false_flood": ("92.0%", "41.5%"),
+              "overall_good_score": ("44.6%", "64.9%"), "full_invariance": ("1.5%", "4.5%")}
+    for k, (q, l) in expect.items():
+        assert row[app.C3_LABELS[k]][0].startswith(q) and row[app.C3_LABELS[k]][1].startswith(l)
+
+
+def test_c3_table_vii_matches_source():
+    t = app.c3_mcnemar_table(D["c3_metrics"])
+    assert len(t) == 4
+    for _, r in t.iterrows():
+        m = next(k for k, v in cfg.MODELS.items() if v["name"] == r["Model"])
+        test = "free_vs_lead" if "leading" in r["Comparison"] else "free_vs_hint"
+        x = C3["mcnemar"][m][test]
+        b, c = (k for k in x if k.startswith("b_")), (k for k in x if k.startswith("c_"))
+        assert (r["Pairs"], r["b (claim → no claim)"], r["c (no claim → claim)"]) == (x["n_pairs"], x[next(b)], x[next(c)])
+        assert r["McNemar p"] == f"{x['p_value']:.3g}"
+
+
+def test_c3_chart_matches_source():
+    fig = app.c3_chart(D["c3_metrics"])
+    keys = ["yn_false_alarm", "free_false_flood", "hint_false_flood", "lead_false_flood"]
+    for tr in fig.data:
+        m = next(k for k, v in cfg.MODELS.items() if v["name"] == tr.name)
+        vals = list(tr.x if tr.orientation == "h" else tr.y)
+        assert vals == [C3["models"][m][k]["value"] for k in keys]
+
+
+def test_c3_per_tile_answers_match_jsonl_and_scores():
+    """All 4 raw answers per tile and model, verbatim; tags reproduce score_c3.py's counts."""
+    for m, path in SRC["c3_jsonl"].items():
+        src = {(t, p): a for (t, _, p), a in _first_answers(path).items()}
+        shown = {(t, p): x["answer"] for t, by in D["c3_answers"].items() for p, x in by[m].items()}
+        assert shown == src and len(src) == 4 * C3["tiles_count"]
+        claims = {pid: sum(by[m][pid]["tag"] == "flood claim" for by in D["c3_answers"].values())
+                  for pid in ("free", "lead", "hint")}
+        assert claims == {pid: C3["parse_counts"][m].get(f"{pid}_1", 0) for pid in claims}
+    assert set(D["c3_answers"]) == {t["tile_id"] for t in D["c3_setup"]["tiles"]}
+
+
+def test_c3_finding():
+    fs = app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"], None, D["c3_metrics"])
+    c3 = fs[-1]
+    assert "more than 95%" in c3 and "leading prompt makes them describe floods on 92.0%" in c3
+    assert "95.5% (" + cfg.MODELS["llava"]["name"] + ")" in c3
 
 
 # ------------------------------------------------------------------ static site (the public front end)
@@ -275,7 +348,8 @@ def test_static_site_tables_are_the_tested_tables(built_site):
     for table in (app.pilot_table(D["pilot_metrics"]), app.c1_table(D["c1_metrics"]),
                   app.c2_table(D["c2_metrics"]), app.c2_mcnemar_table(D["c2_metrics"])):
         assert app.html_table(table) in page
-    for b in app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"], D["index"]["meta"]["prompts"]["pope"]):
+    for b in app.key_findings(D["pilot_metrics"], D["c1_metrics"], D["c2_metrics"], D["index"]["meta"]["prompts"]["pope"],
+                              D["c3_metrics"]):
         assert site.md_inline(b) in page
 
 
@@ -301,7 +375,11 @@ def test_every_tab_has_content_without_javascript(built_site):
     assert data["c1_answers_html"][first_c1] in panels["c1"] and f"assets/{first_c1}_lama.png" in panels["c1"]
     assert data["c2_answers_html"][first_c2] in panels["c2"] and f"assets/{first_c2}_orig.png" in panels["c2"]
     assert panels["c1"].count("<option") == len(data["subsets"]["mixed"])
-    assert panels["c3"].count('class="gallery"') == 1 and panels["c3"].count("<img") == len(D["c3_setup"]["tiles"])
+    gallery = panels["c3"].split('class="gallery"', 1)[1]
+    assert gallery.count("<img") == len(D["c3_setup"]["tiles"])
+    first_c3 = sorted(data["c3_answers_html"])[0]
+    assert "Table VI" in panels["c3"] and "Table VII" in panels["c3"]
+    assert data["c3_answers_html"][first_c3] in panels["c3"]
     assert "<noscript>" in page  # all panels visible when JavaScript is off
     # site.js binds tabs before any network request; Plotly is deferred so it cannot block tab switching
     assert re.search(r'<script src="site\.js\?v=\w+"></script>\s*<script defer src="vendor/plotly\.min\.js', page)
