@@ -1,0 +1,9 @@
+{
+  "model": "llava",
+  "model_id": "llava-hf/llava-1.5-7b-hf",
+  "date_utc": "2026-12-15T13:56:46+00:00",
+  "decoding": {
+    "do_sample": false
+  },
+  "quantization": "4-bit NF4, double quant, fp16 compute"
+}

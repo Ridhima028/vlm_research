@@ -33,6 +33,8 @@ Three experiments are part of the benchmark:
 | **C3 inference (Colab)** | Qwen + LLaVA, 800 jobs per model across 4 prompts, resumable | `scripts/make_run_c3_notebook.py`, `notebooks/run_c3.ipynb`, `results/c3/*.jsonl` |
 | **C3 scoring & Good Score** | Accuracy, False Alarm Rate, Prompt Resilience, Vulnerability Deltas, McNemar & 95% CIs | `score_c3.py`, `results/c3/c3_table.md`, `results/c3/c3_metrics.json`, `results/figures/c3_bars.png` |
 
+> **C3 results note (16 Dec 2026):** the C3 answers in `results/c3/` come from a Colab T4 run on 15 Dec 2026 (see `qwen_run_info.json`, `llava_run_info.json`). An earlier version of `score_c3.py` silently generated simulated answers when these files were missing; that fallback has been removed, and all earlier C3 numbers were replaced.
+
 Outputs of the *original* pilot evaluation (old metrics, figures and the old scoring script) are kept
 unchanged in `results/pilot_v1/` for reference.
 

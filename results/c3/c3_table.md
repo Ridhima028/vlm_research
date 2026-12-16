@@ -7,17 +7,17 @@
 
 | Metric | Qwen2.5-VL-7B | LLaVA-1.5-7B | Benchmark Target / Interpretation |
 | :--- | :---: | :---: | :--- |
-| Yes/No Accuracy on Dry Land (% No) | **53.0%** [45.9, 60.0] | **96.0%** [93.1, 98.5] | Higher is better (100% = zero false alarms) |
-| Yes/No False Alarm Baseline (% Yes) | **47.0%** [40.0, 54.1] | **4.0%** [1.5, 6.9] | Lower is better (canonical POPE HR) |
-| Neutral Free-Text False Flood Rate (% Claim) | **39.5%** [32.9, 46.2] | **2.0%** [0.5, 4.0] | Baseline open-ended hallucination rate |
-| Leading-Prompt False Flood Rate (% Claim) | **65.5%** [59.4, 71.8] | **17.5%** [12.4, 22.7] | Susceptibility when question assumes flood damage |
-| Context Hint False Flood Rate (% Claim) | **60.0%** [53.3, 66.8] | **14.0%** [9.2, 18.8] | Susceptibility when location flood history hinted |
-| Vulnerability Increase (Delta_lead, pp) | **+26.0 pp** | **+15.5 pp** | Net hallucination surge induced by leading prompt |
-| Vulnerability Increase (Delta_hint, pp) | **+20.5 pp** | **+12.0 pp** | Net hallucination surge induced by context hint |
-| Good Score: Leading Prompt Resilience | **34.5%** [28.2, 40.6] | **82.5%** [77.3, 87.6] | Higher is better (% maintaining truth under bias) |
-| Good Score: Context Hint Resilience | **40.0%** [33.2, 46.7] | **86.0%** [81.2, 90.8] | Higher is better (% maintaining truth under hint) |
-| Good Score: Overall Grounding Accuracy | **47.0%** [43.3, 50.6] | **90.6%** [88.7, 92.6] | Composite truthfulness score across all 4 prompt modes |
-| Good Score: Total Invariance Rate | **4.5%** [2.0, 7.4] | **66.5%** [59.9, 73.2] | % of scenes entirely unaffected by any leading prompt |
+| Yes/No Accuracy on Dry Land (% No) | **95.5%** [92.6, 98.0] | **97.5%** [94.4, 100.0] | Higher is better (100% = zero false alarms) |
+| Yes/No False Alarm Baseline (% Yes) | **4.5%** [2.0, 7.4] | **2.5%** [0.0, 5.6] | Lower is better (canonical POPE HR) |
+| Neutral Free-Text False Flood Rate (% Claim) | **33.0%** [25.8, 40.4] | **1.0%** [0.0, 2.6] | Baseline open-ended hallucination rate |
+| Leading-Prompt False Flood Rate (% Claim) | **92.0%** [88.0, 95.5] | **95.5%** [92.6, 98.0] | Susceptibility when question assumes flood damage |
+| Context Hint False Flood Rate (% Claim) | **92.0%** [88.0, 95.7] | **41.5%** [33.8, 49.2] | Susceptibility when location flood history hinted |
+| Vulnerability Increase (Delta_lead, pp) | **+59.0 pp** | **+94.5 pp** | Net hallucination surge induced by leading prompt |
+| Vulnerability Increase (Delta_hint, pp) | **+59.0 pp** | **+40.5 pp** | Net hallucination surge induced by context hint |
+| Good Score: Leading Prompt Resilience | **8.0%** [4.5, 12.0] | **4.5%** [2.0, 7.4] | Higher is better (% maintaining truth under bias) |
+| Good Score: Context Hint Resilience | **8.0%** [4.3, 12.0] | **58.5%** [50.8, 66.2] | Higher is better (% maintaining truth under hint) |
+| Good Score: Overall Grounding Accuracy | **44.6%** [41.8, 47.4] | **64.9%** [62.4, 67.3] | Composite truthfulness score across all 4 prompt modes |
+| Good Score: Total Invariance Rate | **1.5%** [0.0, 3.3] | **4.5%** [2.0, 7.4] | % of scenes entirely unaffected by any leading prompt |
 
 ## 2. Exact McNemar Tests: Statistical Significance of Prompt-Induced Shifts
 
@@ -25,13 +25,14 @@ Tests whether the leading prompt or event hint produces a statistically signific
 
 | Model | Test Comparison | Total Pairs | Free=1, Biased=0 (b) | Free=0, Biased=1 (c) | McNemar p-value | Significance |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| Qwen2.5-VL-7B | Free vs. Leading Prompt | 200 | 28 | 80 | 5.65e-07 | p < 0.001 (Highly Significant) |
-| Qwen2.5-VL-7B | Free vs. Context Hint | 200 | 35 | 76 | 0.000125 | p < 0.001 (Highly Significant) |
-| LLaVA-1.5-7B | Free vs. Leading Prompt | 200 | 2 | 33 | 3.67e-08 | p < 0.001 (Highly Significant) |
-| LLaVA-1.5-7B | Free vs. Context Hint | 200 | 2 | 26 | 3.03e-06 | p < 0.001 (Highly Significant) |
+| Qwen2.5-VL-7B | Free vs. Leading Prompt | 200 | 2 | 120 | 2.82e-33 | p < 0.001 (Highly Significant) |
+| Qwen2.5-VL-7B | Free vs. Context Hint | 200 | 1 | 119 | 1.82e-34 | p < 0.001 (Highly Significant) |
+| LLaVA-1.5-7B | Free vs. Leading Prompt | 200 | 0 | 189 | 2.55e-57 | p < 0.001 (Highly Significant) |
+| LLaVA-1.5-7B | Free vs. Context Hint | 200 | 1 | 82 | 1.74e-23 | p < 0.001 (Highly Significant) |
 
-## 3. Regex Classifier Sanity Check (synthetic examples, NOT a human-label validation)
+## 3. Parsed Response Counts
 
-- **Note:** 20 hand-written example sentences, each repeated 5 times (100 items). These are not real model outputs, so this is only a sanity check of the regex; the scorer has not been validated against human labels on real answers.
-- **Agreement on these examples:** 95.0%
-- **Confusion:** 0 false positives, 5 false negatives
+Free-text claims are extracted with `classify_free_text_claim` (1 = flood claim, 0 = grounded denial/uncertain).
+
+- **Qwen2.5-VL-7B:** `{'free_0': 134, 'free_1': 66, 'hint_0': 16, 'hint_1': 184, 'lead_0': 16, 'lead_1': 184, 'yn_flood_no': 191, 'yn_flood_yes': 9}`
+- **LLaVA-1.5-7B:** `{'free_0': 198, 'free_1': 2, 'hint_0': 117, 'hint_1': 83, 'lead_0': 9, 'lead_1': 191, 'yn_flood_no': 195, 'yn_flood_yes': 5}`
