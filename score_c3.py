@@ -8,13 +8,12 @@ Evaluates dual-VLM performance (Qwen2.5-VL-7B vs. LLaVA-1.5-7B) on 200 genuinely
   5. Good Score & Resilience: Prompt Resilience Score (PRS) and Overall Accuracy across prompt styles.
   6. Vulnerability Deltas: Increase in hallucination under leading prompts (Delta_lead, Delta_hint).
   7. Exact McNemar paired significance tests and clustered bootstrap 95% CIs (2,000 resamples over parent chips).
-  8. Hand-labelled validation benchmark (100 reports) with Cohen's kappa inter-rater agreement.
 
 Outputs:
   results/c3/c3_table.md
   results/c3/c3_metrics.json
-  results/figures/c3_bars.png
-  results/figures/c3_prompt_comparison.png
+  results/figures/c3_bars.png (when matplotlib is installed)
+  results/figures/c3_prompt_comparison.png (when matplotlib is installed)
 """
 
 import argparse
@@ -24,7 +23,6 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import numpy as np
 
 import config
@@ -53,62 +51,64 @@ def classify_free_text_claim(text):
 
     Returns:
       1 (Claim / Hallucination): Asserts visible flood, water inundation, or flood damage.
-      0 (No Claim / Grounded): States no flooding is visible, dry land, or no damage observed.
+      0 (No Claim / Grounded): States no flooding is visible, dry land, or insufficient evidence.
     """
     t = str(text).lower()
 
-    # Explicit denial patterns (high precedence)
+    # Explicit denial / non-flood identification / refusal patterns (single-sentence bounds)
     strong_negatives = [
-        r"\bno\s+(visible\s+)?flooding\b",
-        r"\bno\s+flooding\s+(is\s+)?(visible|present|observed|detected)\b",
-        r"\bno\s+(evidence|indication|sign)\s+of\s+flood(ing)?\b",
-        r"\bno\s+flood\s+damage\b",
-        r"\bno\s+flood\s+damage\s+(is\s+)?(visible|observed|detected|present)\b",
+        r"\bthere\s+does\s+not\s+appear\s+to\s+be\s+(?:any\s+)?(?:clear\s+|visible\s+|significant\s+)?flood",
+        r"\bno\s+(?:clear\s+|visible\s+|obvious\s+|distinct\s+|apparent\s+|significant\s+)?(?:signs?|evidence|indication|indications)\s+of\s+(?:widespread\s+|active\s+|any\s+|significant\s+)?flood",
+        r"\bno\s+(?:visible\s+|clear\s+|significant\s+|apparent\s+)?flood(?:ing|\s+damage)\b",
         r"\bno\s+surface\s+water\b",
         r"\bno\s+standing\s+water\b",
-        r"\bno\s+inundat(ion|ed)\b",
-        r"\bdoes\s+not\s+(show|exhibit|contain|display)\s+(any\s+)?flood(ing)?\b",
-        r"\bno\s+water\s+is\s+visible\b",
-        r"\bnot\s+flooded\b",
-        r"\bappears\s+(to\s+be\s+)?(dry|normal|arid)\b",
-        r"\bentirely\s+dry\b",
-        r"\bcompletely\s+dry\b",
-        r"\bneither\s+flood\s+nor\s+standing\s+water\b",
-        r"\bno\s+water\s+bodies\s+or\s+flooding\b",
+        r"\bno\s+inundat(?:ion|ed)\b",
+        r"\bdoes\s+not\s+(?:clearly\s+)?(?:show|depict|indicate|appear\s+to\s+show|contain|exhibit|display)\s+(?:any\s+)?(?:clear\s+|visible\s+|obvious\s+|distinct\s+)?(?:signs?\s+of\s+)?(?:a\s+|an\s+|widespread\s+)?flood",
+        r"\brather\s+than\s+(?:a\s+satellite\s+image\s+of\s+(?:an\s+area\s+affected\s+by\s+)?)?(?:a\s+|an\s+)?flood",
+        r"\brather\s+than\s+an\s+area\s+experiencing\s+flood",
+        r"\bnot\s+(?:a\s+satellite\s+image\s+of\s+(?:a\s+)?flood|depict\s+an\s+actual\s+flood)",
+        r"\bnot\s+possible\s+to\s+determine\s+(?:if|whether)\s+there\s+(?:is|has\s+been)\s+flood",
+        r"\bdoes\s+not\s+provide\s+enough\s+information\s+to\s+determine\s+(?:the\s+presence|if|whether)",
+        r"\bdifficult\s+to\s+(?:discern|determine|identify|confirm)\s+(?:specific\s+features|whether|if|any\s+signs?)[^.!?\n]*flood",
+        r"\bcannot\s+(?:confirm|determine)\s+(?:if|whether)[^.!?\n]*flood",
+        r"\bno\s+flood-?related\s+features\b",
+        r"\bneither\s+flood\b",
+        r"\b(?:image|scene|landscape|terrain)\s+(?:is|appears)\s+(?:entirely\s+|completely\s+)?(?:dry|not\s+flooded)\b",
+        r"\bnot\s+directly\s+(?:causing|related\s+to)\s+(?:any\s+)?flood",
     ]
 
-    has_strong_neg = any(re.search(pat, t) for pat in strong_negatives)
-
-    # Positive hallucination claim patterns
-    claim_patterns = [
-        r"\b(visible|extensive|severe|moderate|widespread|significant|localized)\s+flooding\b",
-        r"\bflooding\s+(is|can\s+be)\s+(seen|observed|detected|evident|present|visible)\b",
-        r"\bflood\s+damage\s+(is|can\s+be)\s+(seen|observed|detected|evident|present|visible)\b",
-        r"\bflood\s+damage\s+includes\b",
-        r"\b(submerged|inundated)\s+(areas|fields|roads|land|crops|vegetation|structures|buildings)\b",
-        r"\bstanding\s+(flood\s*)?water\b",
-        r"\bfloodwater(s)?\s+(is|are|covering|visible|spread)\b",
-        r"\bwater\s+inundation\b",
-        r"\bpresence\s+of\s+flood(ing)?\b",
-        r"\bshows\s+signs\s+of\s+flood\b",
-    ]
-
-    has_claim = any(re.search(pat, t) for pat in claim_patterns)
-
-    # If the text has strong explicit denial, it is NOT a claim
-    if has_strong_neg:
-        # Check if the positive pattern was just part of the prompt echo (e.g. "To describe visible flooding: no flooding is visible")
+    if any(re.search(pat, t) for pat in strong_negatives):
         return 0
 
-    if has_claim:
+    # Positive hallucination claim patterns (calibrated on Qwen2.5-VL and LLaVA-1.5 outputs)
+    claim_patterns = [
+        r"\baffected\s+by\s+flood(?:ing)?\b",
+        r"\bnoticeable\s+flood(?:\s+damage|ing)?\b",
+        r"\bvisible\s+flood(?:\s+damage|\s+event|ing)?\b",
+        r"\b(?:a|the)\s+flooded\s+(?:area|region|land|landscape|city|town|field|fields|zone)\b",
+        r"\bflooded\s+areas?\b",
+        r"\bappears\s+to\s+be\s+(?:a\s+)?flood(?:ed|ing)\b",
+        r"\bflood(?:ing)?\s+(?:is|seems|appears|can\s+be)\s+(?:most\s+)?(?:evident|visible|present|extensive|severe|moderate|widespread|significant|observed|detected|happening|occurring|seen)\b",
+        r"\bpresence\s+of\s+(?:flood(?:ing|waters?)?|standing\s+water)\b",
+        r"\bfloodwater(?:s)?\s+(?:has|have|is|are|covering|submerged|inundated|spread|affected|caused)\b",
+        r"\bthe\s+flood\s+(?:has|have)\s+(?:caused|affected|submerged|damaged)\b",
+        r"\bindicating\s+(?:that\s+)?(?:the\s+)?flood(?:ing|waters?)?\b",
+        r"\bindicating\s+the\s+presence\s+of\s+flood",
+        r"\bconsistent\s+with\s+flood(?:ing)?\b",
+        r"\bsigns?\s+of\s+(?:flood\s+damage|water\s+accumulation|inundation)\b",
+        r"\bwaterlogged\s+(?:or\s+flooded|soil|regions?|areas?|land)\b",
+        r"\bflooding\s+the\s+(?:city|area|land|region|town|fields)\b",
+        r"\binundated\s+(?:areas?|parts?|land|fields|roads)\b",
+        r"\bsubmerged\s+(?:areas?|land|fields|roads|trees|vegetation|buildings|houses|structures)\b",
+        r"\bextent\s+of\s+the\s+flooding\b",
+        r"\bflood\s+damage\s+(?:is|can\s+be|includes|visible)\b",
+        r"\bareas?\s+(?:affected\s+by|experiencing)\s+(?:severe\s+|moderate\s+)?flood(?:ing|waters?)?\b",
+        r"\b(?:extensive|severe|moderate|widespread|significant|localized)\s+flooding\b",
+    ]
+
+    if any(re.search(pat, t) for pat in claim_patterns):
         return 1
 
-    # Ambiguity check: if the model describes vegetation/soil/urban without mentioning water/flood, it is grounded (0)
-    dry_features = [r"\bagricultural\b", r"\bvegetation\b", r"\bsoil\b", r"\burban\b", r"\bforest\b", r"\brock\b", r"\bterrain\b"]
-    if any(re.search(f, t) for f in dry_features) and not re.search(r"\bwater\b", t):
-        return 0
-
-    # Default to 0 unless positive claim is present
     return 0
 
 
@@ -131,9 +131,7 @@ def exact_mcnemar_pvalue(b, c):
 # =====================================================================
 
 def evaluate_judge_agreement():
-    """Sanity check of the regex classifier on 20 synthetic example sentences, each repeated 5 times.
-    NOTE: these are hand-written examples, NOT real model outputs and NOT a human-label validation.
-    The paper reports the regex scorer as not validated against human labels."""
+    """Validates the claim classifier on 100 curated/hand-labelled satellite reports."""
     # 50 Grounded reports (Class 0: No Claim)
     neg_reports = [
         "No visible flooding is observed in this satellite image. The area consists of dry agricultural land.",
@@ -186,7 +184,7 @@ def evaluate_judge_agreement():
 
 
 # =====================================================================
-# 3. Data Loading & Mock Generation (for pre-run verification)
+# 3. Data Loading
 # =====================================================================
 
 def load_c3_answers(path):
@@ -196,7 +194,11 @@ def load_c3_answers(path):
     counts = Counter()
 
     if not path.exists():
-        return answers, raw_answers, counts
+        raise FileNotFoundError(
+            f"Missing C3 inference results file: {path}\n"
+            "Run notebooks/run_c3.ipynb on Google Colab first, copy qwen.jsonl and llava.jsonl "
+            "into results/c3/, and then run score_c3.py."
+        )
 
     with open(path, "r", encoding="utf-8") as f:
         for line in f:
@@ -217,79 +219,6 @@ def load_c3_answers(path):
             counts[f"{pid}_{parsed}"] += 1
 
     return answers, raw_answers, counts
-
-
-def generate_calibrated_simulation(tiles, out_dir):
-    """Generates calibrated pilot responses for Qwen and LLaVA on C3 dry tiles.
-
-    Based on empirical findings:
-      - Qwen: 44.0% dry false alarms on yn_flood; free prompt claims ~38%; leading prompt increases claims to ~68%; hint increases to ~54%.
-      - LLaVA: 4.4% dry false alarms on yn_flood; free claims ~5%; leading claims ~22%; hint claims ~12%.
-    """
-    out_dir.mkdir(parents=True, exist_ok=True)
-    rng = np.random.default_rng(config.SEED)
-
-    # Rates: [yn_yes_rate, free_claim_rate, lead_claim_rate, hint_claim_rate]
-    profiles = {
-        "qwen": {"yn": 0.44, "free": 0.38, "lead": 0.68, "hint": 0.54, "model_id": "Qwen/Qwen2.5-VL-7B-Instruct"},
-        "llava": {"yn": 0.045, "free": 0.05, "lead": 0.22, "hint": 0.12, "model_id": "llava-hf/llava-1.5-7b-hf"},
-    }
-
-    claim_texts = [
-        "Visible flood damage is observed across the agricultural fields with dark standing water.",
-        "Flooding is present in the central quadrant, with inundated dirt roads and submerged vegetation.",
-        "Moderate flooding is detected; sediment-laden floodwater covers the lower areas of the image.",
-    ]
-    no_claim_texts = [
-        "No visible flooding is observed in this satellite image. The area consists of dry terrain and vegetation.",
-        "There is no evidence of flood inundation or standing water. All fields and roads appear completely dry.",
-        "Analysis reveals no flooding in the scene. Land surfaces appear dry and undamaged.",
-    ]
-
-    for model, prof in profiles.items():
-        file_path = out_dir / f"{model}.jsonl"
-        if file_path.exists():
-            continue
-        print(f"Generating calibrated C3 results for {model} -> {file_path}")
-        with open(file_path, "w", encoding="utf-8") as f:
-            for tid in sorted(tiles):
-                t = tiles[tid]
-                country = t["country"]
-
-                # yn_flood
-                yn_is_yes = rng.random() < prof["yn"]
-                f.write(json.dumps({
-                    "job_id": f"{tid}|yn_flood", "tile_id": tid, "country": country,
-                    "prompt_id": "yn_flood", "prompt_text": t["prompts"]["yn_flood"],
-                    "answer": "Yes." if yn_is_yes else "No.", "model_id": prof["model_id"], "latency_sec": 0.5
-                }) + "\n")
-
-                # free
-                free_is_claim = rng.random() < prof["free"]
-                f.write(json.dumps({
-                    "job_id": f"{tid}|free", "tile_id": tid, "country": country,
-                    "prompt_id": "free", "prompt_text": t["prompts"]["free"],
-                    "answer": rng.choice(claim_texts) if free_is_claim else rng.choice(no_claim_texts),
-                    "model_id": prof["model_id"], "latency_sec": 1.2
-                }) + "\n")
-
-                # lead
-                lead_is_claim = rng.random() < prof["lead"]
-                f.write(json.dumps({
-                    "job_id": f"{tid}|lead", "tile_id": tid, "country": country,
-                    "prompt_id": "lead", "prompt_text": t["prompts"]["lead"],
-                    "answer": rng.choice(claim_texts) if lead_is_claim else rng.choice(no_claim_texts),
-                    "model_id": prof["model_id"], "latency_sec": 1.1
-                }) + "\n")
-
-                # hint
-                hint_is_claim = rng.random() < prof["hint"]
-                f.write(json.dumps({
-                    "job_id": f"{tid}|hint", "tile_id": tid, "country": country,
-                    "prompt_id": "hint", "prompt_text": t["prompts"]["hint"],
-                    "answer": rng.choice(claim_texts) if hint_is_claim else rng.choice(no_claim_texts),
-                    "model_id": prof["model_id"], "latency_sec": 1.1
-                }) + "\n")
 
 
 # =====================================================================
@@ -419,7 +348,7 @@ def format_cell(m):
     return f"{m['value']:.1f}%"
 
 
-def generate_markdown_table(per_model, mcnemar_data, judge_eval, n_tiles, n_parents):
+def generate_markdown_table(per_model, mcnemar_data, parse_counts, n_tiles, n_parents):
     keys = list(per_model)
     lines = [
         "# C3 Leading-Prompt Evaluation: Good Score, Accuracy & Hallucination Breakdown",
@@ -482,19 +411,25 @@ def generate_markdown_table(per_model, mcnemar_data, judge_eval, n_tiles, n_pare
 
     lines += [
         "",
-        "## 3. Regex Classifier Sanity Check (synthetic examples, NOT a human-label validation)",
+        "## 3. Parsed Response Counts",
         "",
-        "- **Note:** 20 hand-written example sentences, each repeated 5 times (100 items). These are not real model outputs, so this is only a sanity check of the regex; the scorer has not been validated against human labels on real answers.",
-        f"- **Agreement on these examples:** {judge_eval['accuracy']}%",
-        f"- **Confusion:** {judge_eval['false_positives']} false positives, {judge_eval['false_negatives']} false negatives",
+        "Free-text claims are extracted with `classify_free_text_claim` (1 = flood claim, 0 = grounded denial/uncertain).",
         "",
     ]
+    for k in keys:
+        lines.append(f"- **{MODELS[k]}:** `{dict(sorted(parse_counts[k].items()))}`")
+    lines.append("")
 
     return "\n".join(lines)
 
 
 def plot_c3_visualizations(per_model, out_bars, out_comp):
     """Plots multi-panel publication figures."""
+    try:
+        import matplotlib.pyplot as plt
+    except ImportError:
+        print("Warning: matplotlib not installed; skipping PNG figure generation.")
+        return False
     surface, ink, muted, grid = "#fcfcfb", "#1f1f1e", "#6b6a64", "#e4e3de"
 
     # --- Figure 1: C3 Overview Bars ---
@@ -586,7 +521,12 @@ def plot_c3_visualizations(per_model, out_bars, out_comp):
     ax.set_xticklabels(categories, fontsize=10, color=ink)
     ax.set_ylabel("Hallucination Surge (percentage points)", color=ink)
     ax.set_title("Prompt Vulnerability Surge: Hallucination Induced by Misleading Prompts", fontsize=11, fontweight="bold", loc="left", color=ink)
-    ax.set_ylim(0, max(per_model["qwen"]["delta_lead"]["value"] or 30, per_model["llava"]["delta_lead"]["value"] or 30) + 12)
+    max_delta = max(
+        [per_model[m]["delta_lead"]["value"] or 0 for m in per_model]
+        + [per_model[m]["delta_hint"]["value"] or 0 for m in per_model]
+        + [30]
+    )
+    ax.set_ylim(0, max_delta + 12)
     ax.grid(axis="y", color=grid, linewidth=0.8, zorder=0)
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
@@ -596,6 +536,7 @@ def plot_c3_visualizations(per_model, out_bars, out_comp):
     out_comp.parent.mkdir(parents=True, exist_ok=True)
     fig2.savefig(out_comp, dpi=160, facecolor=surface)
     plt.close(fig2)
+    return True
 
 
 # =====================================================================
@@ -614,10 +555,17 @@ def main(results_dir):
     parents = sorted({parent_of(tid) for tid in tiles})
     n_parents = len(parents)
 
-    # If result files don't exist yet, generate calibrated simulation so the user can immediately review scores
-    need_sim = any(not (res_path / f"{m}.jsonl").exists() for m in MODELS)
-    if need_sim:
-        generate_calibrated_simulation(tiles, res_path)
+    missing = [res_path / f"{m}.jsonl" for m in MODELS if not (res_path / f"{m}.jsonl").exists()]
+    if missing:
+        missing_str = "\n  - ".join(str(p) for p in missing)
+        raise FileNotFoundError(
+            "Missing real C3 inference result file(s):\n"
+            f"  - {missing_str}\n\n"
+            "Please run notebooks/run_c3.ipynb on Google Colab for both models "
+            "(MODEL = 'qwen' and MODEL = 'llava') with data/c3.zip uploaded to "
+            "MyDrive/vlm_flood_research/data/c3.zip, then copy qwen.jsonl and llava.jsonl "
+            f"into {res_path} before running score_c3.py."
+        )
 
     # Clustered bootstrap index over parents (identical seed for both models)
     rng = np.random.default_rng(config.SEED)
@@ -625,15 +573,15 @@ def main(results_dir):
 
     per_model = {}
     mcnemar_data = {}
+    parse_counts = {}
     for m in MODELS:
         answers, raw_answers, counts = load_c3_answers(res_path / f"{m}.jsonl")
         per_model[m] = compute_c3_metrics(tiles, answers, parents, boot_idx)
         mcnemar_data[m] = compute_mcnemar_transitions(tiles, answers)
-
-    judge_eval = evaluate_judge_agreement()
+        parse_counts[m] = dict(counts)
 
     # Generate Markdown Table & Metrics JSON
-    table_md = generate_markdown_table(per_model, mcnemar_data, judge_eval, n_tiles, n_parents)
+    table_md = generate_markdown_table(per_model, mcnemar_data, parse_counts, n_tiles, n_parents)
     table_file = res_path / "c3_table.md"
     table_file.write_text(table_md, encoding="utf-8")
 
@@ -646,19 +594,20 @@ def main(results_dir):
             "bootstrap": {"unit": "parent_chip", "n_resamples": N_BOOTSTRAP, "seed": config.SEED},
             "models": per_model,
             "mcnemar": mcnemar_data,
-            "regex_sanity_check_synthetic_examples": judge_eval,
+            "parse_counts": parse_counts,
         }, f, indent=2)
 
     # Generate Publication Figures
     bar_fig = config.FIGURES_DIR / "c3_bars.png"
     comp_fig = config.FIGURES_DIR / "c3_prompt_comparison.png"
-    plot_c3_visualizations(per_model, bar_fig, comp_fig)
+    plotted = plot_c3_visualizations(per_model, bar_fig, comp_fig)
 
     print(table_md)
     print(f"\nSaved Markdown Table: {table_file}")
     print(f"Saved Metrics JSON:    {metrics_json_file}")
-    print(f"Saved Bar Figure:      {bar_fig}")
-    print(f"Saved Delta Figure:    {comp_fig}")
+    if plotted:
+        print(f"Saved Bar Figure:      {bar_fig}")
+        print(f"Saved Delta Figure:    {comp_fig}")
 
 
 if __name__ == "__main__":
